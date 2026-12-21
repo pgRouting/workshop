@@ -108,21 +108,21 @@ The following code outputs the table down below.
 
 .. rubric:: Boost Dijkstra Example
 
-Using, pgRouting you can translate `C++ dijkstra code <https://www.boost.org/doc/libs/1_59_0/libs/graph/example/dijkstra-example.cpp>`_ into SQL commands.
+Using pgRouting, you can translate `C++ dijkstra code <https://www.boost.org/doc/libs/1_59_0/libs/graph/example/dijkstra-example.cpp>`_ into SQL commands.
 
 .. rubric:: Boost Code
 
 .. code-block:: cpp
 
   const int num_nodes = 5;
-  enum nodes { A, B, C, D, E }; = 1
+  enum nodes { A, B, C, D, E };
   char name[] = "ABCDE";
   Edge edge_array[] = { Edge(A, C), Edge(B, B), Edge(B, D), Edge(B, E),
     Edge(C, B), Edge(C, D), Edge(D, E), Edge(E, A), Edge(E, B)
   };
   int weights[] = { 1, 2, 1, 2, 7, 3, 1, 1, 1 };
 
-Here is the tranlasted SQL commands.
+Here are the translated SQL commands.
 
 .. rubric:: Translated Code
 
