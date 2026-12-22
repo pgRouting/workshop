@@ -1,11 +1,6 @@
-..
-  ****************************************************************************
-  pgRouting Workshop Manual
-  Copyright(c) pgRouting Contributors
-
-  This documentation is licensed under a Creative Commons Attribution-Share
-  Alike 3.0 License: https://creativecommons.org/licenses/by-sa/3.0/
-  ****************************************************************************
+:file: This file is part of the pgRouting project.
+:copyright: Copyright (c) 2010-2026 pgRouting developers
+:license: Creative Commons Attribution-Share Alike 3.0 https://creativecommons.org/licenses/by-sa/3.0
 
 Introduction
 ===============================================================================
@@ -19,7 +14,7 @@ pgRouting: `Basic`_ and `Advanced`_.
 Basic
 -------------------------------------------------------------------------------
 
-will demonstrate the routing functionality by
+This level will demonstrate the routing functionality by
 providing examples using |osm-web| road network data from @PGR_WORKSHOP_CITY@.
 Covering topics from how to prepare the data, making routing queries,
 understanding the results, up to writing a custom 'plpgsql' function that can be
@@ -29,13 +24,12 @@ integrated with other FOSS tools.
 * Creating a routing topology.
 * Importing |osm-web| road network data.
 * Using pgRouting algorithms.
-* Writing advanced queries.
-* Writing a custom PostgreSQL stored procedure in `plpgsql`
+* Writing queries.
+* Writing a custom PostgreSQL stored function.
 
 .. rubric:: Prerequisites
 
-* Workshop level: basic.
-* Previous knowledge: SQL (PostgreSQL, PostGIS)
+* Previous knowledge: PostgreSQL, PostGIS
 * Equipments: `OSGeoLive <https://live.osgeo.org>`__ (@OSGeoLive_VERSION@)
 
 Advanced
@@ -47,11 +41,10 @@ section covers several graph problems that can be solved using pgRouting.
 
 .. rubric:: Prerequisites
 
-* Workshop level: Advanced.
-* Previous knowledge: SQL (PostgreSQL, PostGIS, pgRouting)
+* Previous knowledge: PostgreSQL, PostGIS, pgRouting basic level.
 * Equipments: `OSGeoLive <https://live.osgeo.org>`__ (@OSGeoLive_VERSION@)
 
-Aknowledments
+Acknowledgments
 -------------------------------------------------------------------------------
 
 .. rubric:: Sponsored by
@@ -62,22 +55,19 @@ Aknowledments
   :target: https://www.paragoncorporation.com/
 
 .. image:: /images/logos/erosion.png
-  :alt: Paragon Corporation
+  :alt: Erosion freelancers
   :width: 200
   :target: https://www.erosion.dev/
 
 .. rubric:: Developers & presenters of @WORKSHOP_AREA@ workshop:
 
-* *Vicky Vergara* Is a freelance developer from Mexico. She's the core developer
-  of pgRouting project and GSoC Mentor. OSGeo Charter member.
+* *Vicky Vergara* is a freelance developer from Mexico. She is the core developer
+  of the pgRouting project and a GSoC Mentor. She also serves as an OSGeo Charter member.
 
-* *Ramón Ríos* Is a freelance developer from Mexico. Lead engenieer for
-  ParkUpFront
-
-
-.. rubric:: Past and present tutors and developers
+.. rubric:: Past and present tutors and developers:
 
 Daniel Kastl,
+Iosefa Persival,
 José Ríos,
 Ko Nagase,
 Stephen Woodbridge,
@@ -87,8 +77,9 @@ Ramón Ríos,
 Rohith Reddy,
 Vicky Vergara
 
-.. rubric:: Past and present supporters
+.. rubric:: Past and present supporters:
 
+erosion
 Georepublic,
 Paragon Corporation
 

@@ -1,11 +1,6 @@
-..
-  ****************************************************************************
-  pgRouting Workshop Manual
-  Copyright(c) pgRouting Contributors
-
-  This documentation is licensed under a Creative Commons Attribution-Share
-  Alike 3.0 License: http://creativecommons.org/licenses/by-sa/3.0/
-  ****************************************************************************
+:file: This file is part of the pgRouting project.
+:copyright: Copyright (c) 2021-2026 pgRouting developers
+:license: Creative Commons Attribution-Share Alike 3.0 https://creativecommons.org/licenses/by-sa/3.0
 
 *******************************************************************************
 Achieving Sustainable Development Goals with pgRouting
@@ -110,7 +105,7 @@ of all the Sustainable Development Goals.
      - Promote sustained, inclusive and sustainable economic growth, full and
        productive employment and decent work for all
    * - Goal 9
-     - Industry Innovation and Infrastructure
+     - Industry, Innovation and Infrastructure
      - Build resilient infrastructure, promote inclusive and sustainable
        industrialization and foster innovation
    * - Goal 10
@@ -160,7 +155,7 @@ Goals and covers the following:
 Target Audience
 -------------------------------------------------------------------------------
 
-This educational material can be used by researchers, educators and in local,regional,
+This educational material can be used by researchers and educators in local, regional,
 national or international agencies who have some knowledge of PostGIS and
 PostgreSQL, and want to teach themselves how to use pgRouting. It is recommended
 to have a basic knowledge of database management systems and geospatial data
