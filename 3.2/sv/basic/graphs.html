@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+
+<html lang="sv" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>2. Graphs &#8212; Workshop - FOSS4G Hiroshima - Routing with pgRouting</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../_static/bootstrap-sphinx.css?v=5a695559" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_collapse.css?v=226d88b4" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=fa3951f0" />
+    <script src="../_static/documentation_options.js?v=2a39abc0"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/translations.js?v=9581117f"></script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="search" title="Sök" href="../search.html" />
+    <link rel="next" title="3. Routning av fotgängare" href="pedestrian.html" />
+    <link rel="prev" title="1. Förbereda data" href="data.html" />
+<meta charset='utf-8'>
+<meta http-equiv='X-UA-Compatible' content='IE=edge,chrome=1'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0, maximum-scale=1'>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<script type="text/javascript" src="../_static/js/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="../_static/js/jquery-fix.js"></script>
+<script type="text/javascript" src="../_static/bootstrap-2.3.2/js/bootstrap.min.js"></script>
+<script type="text/javascript" src="../_static/bootstrap-sphinx.js"></script>
+
+  </head><body>
+
+  <div id="navbar" class="navbar navbar-fixed-top">
+    <div class="navbar-inner">
+      <div class="container">
+        <!-- .btn-navbar is used as the toggle for collapsed navbar content -->
+        <button class="btn btn-navbar" data-toggle="collapse" data-target=".nav-collapse">
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button>
+
+        <a class="brand" href="../index.html">
+          Workshop FOSS4G Hiroshima</a>
+        <span class="navbar-text pull-left"><b>3.2</b></span>
+
+        <div class="nav-collapse">
+          <ul class="nav">
+            <li class="divider-vertical"></li>
+            
+                <li><a href="https://docs.pgrouting.org/latest/en/index.html">Documentation</a></li>
+            
+            
+              <li class="dropdown globaltoc-container">
+  <a role="button"
+     id="dLabelGlobalToc"
+     data-toggle="dropdown"
+     data-target="#"
+     href="../index.html">Chapters <b class="caret"></b></a>
+  <ul class="dropdown-menu globaltoc"
+      role="menu"
+      aria-labelledby="dLabelGlobalToc"><ul>
+<li class="toctree-l1"><a class="reference internal" href="../general-intro/introduction.html">1. Introduktion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general-intro/overview.html">2. Software and Data Source Overview</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="data.html">1. Förbereda data</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">2. Graphs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pedestrian.html">3. Routning av fotgängare</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vehicle.html">4. Routning av fordon</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sql_function.html">5. SQL-funktion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="withPoints.html">6. Routing using points</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../un_sdg/introduction.html">1. Uppnå målen för hållbar utveckling med pgRouting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../un_sdg/sdg3-health.html">2. God hälsa och välbefinnande</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../un_sdg/sdg7-energy.html">3. Prisvärd och ren energi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../un_sdg/sdg11-cities.html">4. Hållbara städer och samhällen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../un_sdg/data.html">5. Data för målen för hållbar utveckling</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../interactions/chapter-9.html">1. Using QGIS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../interactions/chapter-10.html">2. WMS-server med GeoServer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../interactions/chapter-11.html">3. OpenLayers-baserat gränssnitt för routning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/chapter-12.html">4. Skapa en nätverkstopologi</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/boost_dijkstra.html">1. Dijkstra-exempel med Boost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/hanoslav.html">2. Exempel från internet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/wiki_example.html">3. Dijkstra-exempel från Wikipedia</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../appendix/osgeolive.html">1. OSGeoLive-installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../appendix/appendix-2.html">2. Bilaga: Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../appendix/appendix-3.html">3. Bilaga: Importverktyg för osm2pgrouting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../appendix/appendix-4.html">4. Videohandledningar för workshop</a></li>
+</ul>
+</ul>
+</li>
+              
+                <li class="dropdown">
+  <a role="button"
+     id="dLabelLocalToc"
+     data-toggle="dropdown"
+     data-target="#"
+     href="#">Page <b class="caret"></b></a>
+  <ul class="dropdown-menu localtoc"
+      role="menu"
+      aria-labelledby="dLabelLocalToc"><ul>
+<li><a class="reference internal" href="#">2. Graphs</a><ul>
+<li><a class="reference internal" href="#the-graph-requirements">2.1. Kraven för grafen</a></li>
+<li><a class="reference internal" href="#configuration-from-osm2pgrouting">2.2. Configuration from osm2pgrouting</a></li>
+<li><a class="reference internal" href="#pgr-extractvertices">2.3. pgr_extractVertices</a><ul>
+<li><a class="reference internal" href="#exercise-1-create-a-vertices-table">2.3.1. Övning 1: Skapa en vertices-tabell</a></li>
+<li><a class="reference internal" href="#exercise-2-fill-up-other-columns-in-the-vertices-table">2.3.2. Övning 2: Fyll i andra kolumner i vertikaltabellen</a></li>
+<li><a class="reference internal" href="#exercise-3-use-qgis-to-view-the-work">2.3.3. Exercise 3: Use QGIS to view the work</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#pgr-connectedcomponents">2.4. pgr_connectedComponents</a><ul>
+<li><a class="reference internal" href="#exercise-4-set-components-on-edges-and-vertices-tables">2.4.1. Exercise 4: Set components on edges and vertices tables</a></li>
+<li><a class="reference internal" href="#exercise-5-inspect-the-components">2.4.2. Exercise 5: Inspect the components</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#preparing-the-graphs">2.5. Förberedelse av graferna</a><ul>
+<li><a class="reference internal" href="#exercise-6-creating-a-view-for-routing-vehicles">2.5.1. Exercise 6: Creating a view for routing vehicles</a></li>
+<li><a class="reference internal" href="#exercise-7-creating-a-materialized-view-for-routing-pedestrians">2.5.2. Övning 7: Skapa en materialiserad vy för att dirigera fotgängare</a></li>
+<li><a class="reference internal" href="#exercise-8-limiting-the-road-network-within-an-area">2.5.3. Exercise 8: Limiting the road network within an area</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#pgr-dijkstracostmatrix">2.6. pgr_dijkstraCostMatrix</a><ul>
+<li><a class="reference internal" href="#exercise-9-testing-the-views">2.6.1. Exercise 9: Testing the views</a></li>
+<li><a class="reference internal" href="#exercise-10-visualize-on-qgis-the-pgr-costmatrix-result">2.6.2. Exercise 10: Visualize on QGIS the <code class="docutils literal notranslate"><span class="pre">pgr_costMatrix</span></code> result</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</ul>
+</li>
+              
+            
+            
+              
+                
+  <li>
+    <a href="data.html" title="Previous Chapter: 1. Förbereda data"><span class="icon-chevron-left visible-tablet"></span><span class="hidden-sm hidden-tablet">&laquo; 1. Förbereda data</span>
+    </a>
+  </li>
+  <li>
+    <a href="pedestrian.html" title="Next Chapter: 3. Routning av fotgängare"><span class="icon-chevron-right visible-tablet"></span><span class="hidden-sm hidden-tablet">3. Routning a... &raquo;</span>
+    </a>
+  </li>
+              
+            
+            
+            
+            
+              <li></li>
+            
+          </ul>
+
+          
+            
+<form class="navbar-form navbar-right" action="../search.html" method="get">
+ <div class="form-group">
+  <input type="text" name="q" class="form-control" placeholder="Search" />
+ </div>
+  <input type="hidden" name="check_keywords" value="yes" />
+  <input type="hidden" name="area" value="default" />
+</form>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+
+<div class="container">
+  <div class="row">
+    <div class="body span12 content" role="main">
+      
+  <section id="graphs">
+<h1><a class="toc-backref" href="#id1" role="doc-backlink"><span class="section-number">2. </span>Graphs</a><a class="headerlink" href="#graphs" title="Länk till denna rubrik">¶</a></h1>
+<a class="reference internal image-reference" href="../_images/taxi_net.png"><img alt="../_images/taxi_net.png" class="align-center" height="220" src="../_images/taxi_net.png" width="158" />
+</a>
+<nav class="contents" id="chapter-contents">
+<p class="topic-title">Kapitelinnehåll</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#graphs" id="id1">Graphs</a></p>
+<ul>
+<li><p><a class="reference internal" href="#the-graph-requirements" id="id2">Kraven för grafen</a></p></li>
+<li><p><a class="reference internal" href="#configuration-from-osm2pgrouting" id="id3">Configuration from osm2pgrouting</a></p></li>
+<li><p><a class="reference internal" href="#pgr-extractvertices" id="id4">pgr_extractVertices</a></p>
+<ul>
+<li><p><a class="reference internal" href="#exercise-1-create-a-vertices-table" id="id5">Övning 1: Skapa en vertices-tabell</a></p></li>
+<li><p><a class="reference internal" href="#exercise-2-fill-up-other-columns-in-the-vertices-table" id="id6">Övning 2: Fyll i andra kolumner i vertikaltabellen</a></p></li>
+<li><p><a class="reference internal" href="#exercise-3-use-qgis-to-view-the-work" id="id7">Exercise 3: Use QGIS to view the work</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#pgr-connectedcomponents" id="id8">pgr_connectedComponents</a></p>
+<ul>
+<li><p><a class="reference internal" href="#exercise-4-set-components-on-edges-and-vertices-tables" id="id9">Exercise 4: Set components on edges and vertices tables</a></p></li>
+<li><p><a class="reference internal" href="#exercise-5-inspect-the-components" id="id10">Exercise 5: Inspect the components</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#preparing-the-graphs" id="id11">Förberedelse av graferna</a></p>
+<ul>
+<li><p><a class="reference internal" href="#exercise-6-creating-a-view-for-routing-vehicles" id="id12">Exercise 6: Creating a view for routing vehicles</a></p></li>
+<li><p><a class="reference internal" href="#exercise-7-creating-a-materialized-view-for-routing-pedestrians" id="id13">Övning 7: Skapa en materialiserad vy för att dirigera fotgängare</a></p></li>
+<li><p><a class="reference internal" href="#exercise-8-limiting-the-road-network-within-an-area" id="id14">Exercise 8: Limiting the road network within an area</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#pgr-dijkstracostmatrix" id="id15">pgr_dijkstraCostMatrix</a></p>
+<ul>
+<li><p><a class="reference internal" href="#exercise-9-testing-the-views" id="id16">Exercise 9: Testing the views</a></p></li>
+<li><p><a class="reference internal" href="#exercise-10-visualize-on-qgis-the-pgr-costmatrix-result" id="id17">Exercise 10: Visualize on QGIS the <code class="docutils literal notranslate"><span class="pre">pgr_costMatrix</span></code> result</a></p></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</nav>
+<p>Different applications require different graphs. This chapter covers how to
+discard disconnected segments and different approaches to create graphs.</p>
+<p>pgRouting functions in this chapter</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#pgr-extractvertices">pgr_extractVertices</a></p></li>
+<li><p><a class="reference internal" href="#pgr-connectedcomponents">pgr_connectedComponents</a></p></li>
+<li><p><a class="reference internal" href="#pgr-dijkstracostmatrix">pgr_dijkstraCostMatrix</a></p></li>
+</ul>
+<section id="the-graph-requirements">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink"><span class="section-number">2.1. </span>Kraven för grafen</a><a class="headerlink" href="#the-graph-requirements" title="Länk till denna rubrik">¶</a></h2>
+<p>This chapter requires the creation of three distinct routing graphs derived from
+<code class="docutils literal notranslate"><span class="pre">ways</span></code>. These consist of two vehicle-specific graphs and one pedestrian
+graph, all of which utilize the standard <code class="docutils literal notranslate"><span class="pre">source</span></code> and <code class="docutils literal notranslate"><span class="pre">target</span></code> to determine
+routing paths.</p>
+<p>Beskrivning av graferna:</p>
+<ul class="simple">
+<li><p>Särskilt fordon:</p>
+<ul>
+<li><p>Circulate on the whole Hiroshima area.</p>
+<ul>
+<li><p>Do not use <cite>pedestrian</cite>, <cite>steps</cite>, <cite>footway</cite>, <cite>path</cite>, <cite>cycleway</cite></p></li>
+</ul>
+</li>
+<li><p>Speed är standardhastigheten från OSM-informationen.</p></li>
+</ul>
+</li>
+<li><p>Taxifordon:</p>
+<ul>
+<li><p>Cirkulera på en mindre yta:</p>
+<ul>
+<li><p>Bounding box: <code class="docutils literal notranslate"><span class="pre">(132.439,34.38,</span> <span class="pre">132.46,34.40)</span></code></p></li>
+<li><p>Do not use <cite>pedestrian</cite>, <cite>steps</cite>, <cite>footway</cite>, <cite>path</cite>, <cite>cycleway</cite></p></li>
+</ul>
+</li>
+<li><p>Hastigheten är 10% långsammare än för de aktuella fordonen.</p></li>
+</ul>
+</li>
+<li><p>Fotgängare:</p>
+<ul>
+<li><p>Walk on the whole Hiroshima area.</p></li>
+<li><p>Can only use pedestrian-only ways:</p>
+<ul>
+<li><p><cite>pedestrian</cite>, <cite>steps</cite>, <cite>footway</cite>, <cite>path</cite>, <cite>cycleway</cite>, <cite>residential</cite></p></li>
+</ul>
+</li>
+<li><p>The walking speed is <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">mts/sec</span></code>.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="configuration-from-osm2pgrouting">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink"><span class="section-number">2.2. </span>Configuration from osm2pgrouting</a><a class="headerlink" href="#configuration-from-osm2pgrouting" title="Länk till denna rubrik">¶</a></h2>
+<p>When dealing with data, being aware of what kind of data is being used can
+improve results.</p>
+<ul class="simple">
+<li><p>Vehicles cannot circulate on pedestrian ways</p></li>
+</ul>
+<a class="reference internal image-reference" href="../_images/pedestrian_only_roads.png"><img alt="../_images/pedestrian_only_roads.png" height="207" src="../_images/pedestrian_only_roads.png" width="252" />
+</a>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p>When converting data from OSM format using the <cite>osm2pgrouting</cite> tool, there is an
+additional table: <code class="docutils literal notranslate"><span class="pre">configuration</span></code>.</p>
+<p class="rubric">The <code class="docutils literal notranslate"><span class="pre">configuration</span></code> table structure can be obtained with the following command.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>\<span class="n">dS</span><span class="o">+</span> <span class="n">configuration</span>
+</pre></div>
+</div>
+<div class="sphinx_collapse docutils container">
+<input class="sphinx_collapse__input" id="bf34e0f9-77db-4efc-a89d-0b005d271df3" name="bf34e0f9-77db-4efc-a89d-0b005d271df3" type="checkbox"><label class="sphinx_collapse__label" for="bf34e0f9-77db-4efc-a89d-0b005d271df3"><i class="sphinx_collapse__icon"></i>The table description</label><div class="sphinx_collapse__content docutils container">
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>                                                                 <span class="n">Table</span> <span class="s2">&quot;public.configuration&quot;</span>
+      <span class="n">Column</span>       <span class="o">|</span>       <span class="n">Type</span>       <span class="o">|</span> <span class="n">Collation</span> <span class="o">|</span> <span class="n">Nullable</span> <span class="o">|</span>                  <span class="n">Default</span>                  <span class="o">|</span> <span class="n">Storage</span>  <span class="o">|</span> <span class="n">Compression</span> <span class="o">|</span> <span class="n">Stats</span> <span class="n">target</span> <span class="o">|</span> <span class="n">Description</span> 
+<span class="o">-------------------+------------------+-----------+----------+-------------------------------------------+----------+-------------+--------------+-------------</span>
+ <span class="nb">id</span>                <span class="o">|</span> <span class="n">integer</span>          <span class="o">|</span>           <span class="o">|</span> <span class="ow">not</span> <span class="n">null</span> <span class="o">|</span> <span class="n">nextval</span><span class="p">(</span><span class="s1">&#39;configuration_id_seq&#39;</span><span class="p">::</span><span class="n">regclass</span><span class="p">)</span> <span class="o">|</span> <span class="n">plain</span>    <span class="o">|</span>             <span class="o">|</span>              <span class="o">|</span> 
+ <span class="n">tag_id</span>            <span class="o">|</span> <span class="n">integer</span>          <span class="o">|</span>           <span class="o">|</span>          <span class="o">|</span>                                           <span class="o">|</span> <span class="n">plain</span>    <span class="o">|</span>             <span class="o">|</span>              <span class="o">|</span> 
+ <span class="n">tag_key</span>           <span class="o">|</span> <span class="n">text</span>             <span class="o">|</span>           <span class="o">|</span>          <span class="o">|</span>                                           <span class="o">|</span> <span class="n">extended</span> <span class="o">|</span>             <span class="o">|</span>              <span class="o">|</span> 
+ <span class="n">tag_value</span>         <span class="o">|</span> <span class="n">text</span>             <span class="o">|</span>           <span class="o">|</span>          <span class="o">|</span>                                           <span class="o">|</span> <span class="n">extended</span> <span class="o">|</span>             <span class="o">|</span>              <span class="o">|</span> 
+ <span class="n">priority</span>          <span class="o">|</span> <span class="n">double</span> <span class="n">precision</span> <span class="o">|</span>           <span class="o">|</span>          <span class="o">|</span>                                           <span class="o">|</span> <span class="n">plain</span>    <span class="o">|</span>             <span class="o">|</span>              <span class="o">|</span> 
+ <span class="n">maxspeed</span>          <span class="o">|</span> <span class="n">double</span> <span class="n">precision</span> <span class="o">|</span>           <span class="o">|</span>          <span class="o">|</span>                                           <span class="o">|</span> <span class="n">plain</span>    <span class="o">|</span>             <span class="o">|</span>              <span class="o">|</span> 
+ <span class="n">maxspeed_forward</span>  <span class="o">|</span> <span class="n">double</span> <span class="n">precision</span> <span class="o">|</span>           <span class="o">|</span>          <span class="o">|</span>                                           <span class="o">|</span> <span class="n">plain</span>    <span class="o">|</span>             <span class="o">|</span>              <span class="o">|</span> 
+ <span class="n">maxspeed_backward</span> <span class="o">|</span> <span class="n">double</span> <span class="n">precision</span> <span class="o">|</span>           <span class="o">|</span>          <span class="o">|</span>                                           <span class="o">|</span> <span class="n">plain</span>    <span class="o">|</span>             <span class="o">|</span>              <span class="o">|</span> 
+ <span class="n">force</span>             <span class="o">|</span> <span class="n">character</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>     <span class="o">|</span>           <span class="o">|</span>          <span class="o">|</span>                                           <span class="o">|</span> <span class="n">extended</span> <span class="o">|</span>             <span class="o">|</span>              <span class="o">|</span> 
+<span class="n">Indexes</span><span class="p">:</span>
+    <span class="s2">&quot;configuration_pkey&quot;</span> <span class="n">PRIMARY</span> <span class="n">KEY</span><span class="p">,</span> <span class="n">btree</span> <span class="p">(</span><span class="nb">id</span><span class="p">)</span>
+    <span class="s2">&quot;configuration_tag_id_key&quot;</span> <span class="n">UNIQUE</span> <span class="n">CONSTRAINT</span><span class="p">,</span> <span class="n">btree</span> <span class="p">(</span><span class="n">tag_id</span><span class="p">)</span>
+<span class="n">Referenced</span> <span class="n">by</span><span class="p">:</span>
+    <span class="n">TABLE</span> <span class="s2">&quot;ways&quot;</span> <span class="n">CONSTRAINT</span> <span class="s2">&quot;ways_tag_id_fkey&quot;</span> <span class="n">FOREIGN</span> <span class="n">KEY</span> <span class="p">(</span><span class="n">tag_id</span><span class="p">)</span> <span class="n">REFERENCES</span> <span class="n">configuration</span><span class="p">(</span><span class="n">tag_id</span><span class="p">)</span>
+<span class="n">Not</span><span class="o">-</span><span class="n">null</span> <span class="n">constraints</span><span class="p">:</span>
+    <span class="s2">&quot;configuration_id_not_null&quot;</span> <span class="n">NOT</span> <span class="n">NULL</span> <span class="s2">&quot;id&quot;</span>
+<span class="n">Access</span> <span class="n">method</span><span class="p">:</span> <span class="n">heap</span>
+<span class="n">Options</span><span class="p">:</span> <span class="n">autovacuum_enabled</span><span class="o">=</span><span class="n">false</span>
+
+</pre></div>
+</div>
+</div>
+</div>
+<p>In the image above, there is a detail of the <code class="docutils literal notranslate"><span class="pre">tag_id</span></code> of the roads.</p>
+<p class="rubric">The <a class="reference external" href="https://wiki.openstreetmap.org/wiki/Key:highway">OSM highway</a>
+types:</p>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="k">SELECT</span><span class="w"> </span><span class="n">tag_id</span><span class="p">,</span><span class="w"> </span><span class="n">tag_key</span><span class="p">,</span><span class="w"> </span><span class="n">tag_value</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">configuration</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">tag_id</span><span class="p">;</span>
+</pre></div>
+</div>
+<div class="sphinx_collapse docutils container">
+<input class="sphinx_collapse__input" id="cd5f1352-2871-4ff5-ab6c-9b463a5cafdd" name="cd5f1352-2871-4ff5-ab6c-9b463a5cafdd" type="checkbox"><label class="sphinx_collapse__label" for="cd5f1352-2871-4ff5-ab6c-9b463a5cafdd"><i class="sphinx_collapse__icon"></i>Query results</label><div class="sphinx_collapse__content docutils container">
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span> <span class="n">tag_id</span> <span class="o">|</span>  <span class="n">tag_key</span>  <span class="o">|</span>     <span class="n">tag_value</span>     
+<span class="o">--------+-----------+-------------------</span>
+    <span class="mi">100</span> <span class="o">|</span> <span class="n">highway</span>   <span class="o">|</span> <span class="n">road</span>
+    <span class="mi">101</span> <span class="o">|</span> <span class="n">highway</span>   <span class="o">|</span> <span class="n">motorway</span>
+    <span class="mi">102</span> <span class="o">|</span> <span class="n">highway</span>   <span class="o">|</span> <span class="n">motorway_link</span>
+    <span class="mi">103</span> <span class="o">|</span> <span class="n">highway</span>   <span class="o">|</span> <span class="n">motorway_junction</span>
+    <span class="mi">104</span> <span class="o">|</span> <span class="n">highway</span>   <span class="o">|</span> <span class="n">trunk</span>
+    <span class="mi">105</span> <span class="o">|</span> <span class="n">highway</span>   <span class="o">|</span> <span class="n">trunk_link</span>
+    <span class="mi">106</span> <span class="o">|</span> <span class="n">highway</span>   <span class="o">|</span> <span class="n">primary</span>
+    <span class="mi">107</span> <span class="o">|</span> <span class="n">highway</span>   <span class="o">|</span> <span class="n">primary_link</span>
+    <span class="mi">108</span> <span class="o">|</span> <span class="n">highway</span>   <span class="o">|</span> <span class="n">secondary</span>
+    <span class="mi">109</span> <span class="o">|</span> <span class="n">highway</span>   <span class="o">|</span> <span class="n">tertiary</span>
+    <span class="mi">110</span> <span class="o">|</span> <span class="n">highway</span>   <span class="o">|</span> <span class="n">residential</span>
+    <span class="mi">111</span> <span class="o">|</span> <span class="n">highway</span>   <span class="o">|</span> <span class="n">living_street</span>
+    <span class="mi">112</span> <span class="o">|</span> <span class="n">highway</span>   <span class="o">|</span> <span class="n">service</span>
+    <span class="mi">113</span> <span class="o">|</span> <span class="n">highway</span>   <span class="o">|</span> <span class="n">track</span>
+    <span class="mi">114</span> <span class="o">|</span> <span class="n">highway</span>   <span class="o">|</span> <span class="n">pedestrian</span>
+    <span class="mi">115</span> <span class="o">|</span> <span class="n">highway</span>   <span class="o">|</span> <span class="n">services</span>
+    <span class="mi">116</span> <span class="o">|</span> <span class="n">highway</span>   <span class="o">|</span> <span class="n">bus_guideway</span>
+    <span class="mi">117</span> <span class="o">|</span> <span class="n">highway</span>   <span class="o">|</span> <span class="n">path</span>
+    <span class="mi">118</span> <span class="o">|</span> <span class="n">highway</span>   <span class="o">|</span> <span class="n">cycleway</span>
+    <span class="mi">119</span> <span class="o">|</span> <span class="n">highway</span>   <span class="o">|</span> <span class="n">footway</span>
+    <span class="mi">120</span> <span class="o">|</span> <span class="n">highway</span>   <span class="o">|</span> <span class="n">bridleway</span>
+    <span class="mi">121</span> <span class="o">|</span> <span class="n">highway</span>   <span class="o">|</span> <span class="n">byway</span>
+    <span class="mi">122</span> <span class="o">|</span> <span class="n">highway</span>   <span class="o">|</span> <span class="n">steps</span>
+    <span class="mi">123</span> <span class="o">|</span> <span class="n">highway</span>   <span class="o">|</span> <span class="n">unclassified</span>
+    <span class="mi">124</span> <span class="o">|</span> <span class="n">highway</span>   <span class="o">|</span> <span class="n">secondary_link</span>
+    <span class="mi">125</span> <span class="o">|</span> <span class="n">highway</span>   <span class="o">|</span> <span class="n">tertiary_link</span>
+    <span class="mi">201</span> <span class="o">|</span> <span class="n">cycleway</span>  <span class="o">|</span> <span class="n">lane</span>
+    <span class="mi">202</span> <span class="o">|</span> <span class="n">cycleway</span>  <span class="o">|</span> <span class="n">track</span>
+    <span class="mi">203</span> <span class="o">|</span> <span class="n">cycleway</span>  <span class="o">|</span> <span class="n">opposite_lane</span>
+    <span class="mi">204</span> <span class="o">|</span> <span class="n">cycleway</span>  <span class="o">|</span> <span class="n">opposite</span>
+    <span class="mi">301</span> <span class="o">|</span> <span class="n">tracktype</span> <span class="o">|</span> <span class="n">grade1</span>
+    <span class="mi">302</span> <span class="o">|</span> <span class="n">tracktype</span> <span class="o">|</span> <span class="n">grade2</span>
+    <span class="mi">303</span> <span class="o">|</span> <span class="n">tracktype</span> <span class="o">|</span> <span class="n">grade3</span>
+    <span class="mi">304</span> <span class="o">|</span> <span class="n">tracktype</span> <span class="o">|</span> <span class="n">grade4</span>
+    <span class="mi">305</span> <span class="o">|</span> <span class="n">tracktype</span> <span class="o">|</span> <span class="n">grade5</span>
+    <span class="mi">401</span> <span class="o">|</span> <span class="n">junction</span>  <span class="o">|</span> <span class="n">roundabout</span>
+<span class="p">(</span><span class="mi">36</span> <span class="n">rows</span><span class="p">)</span>
+
+</pre></div>
+</div>
+</div>
+</div>
+<p>Also, on the <code class="docutils literal notranslate"><span class="pre">ways</span></code> table, there is a column that can be used to <code class="docutils literal notranslate"><span class="pre">JOIN</span></code> with the <code class="docutils literal notranslate"><span class="pre">configuration</span></code> table.</p>
+<p class="rubric">The configuration types in the Hiroshima data</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>
+<span class="n">SELECT</span> <span class="n">DISTINCT</span> <span class="n">tag_id</span><span class="p">,</span> <span class="n">tag_key</span><span class="p">,</span> <span class="n">tag_value</span>
+<span class="n">FROM</span> <span class="n">ways</span> <span class="n">JOIN</span> <span class="n">configuration</span> <span class="n">USING</span> <span class="p">(</span><span class="n">tag_id</span><span class="p">)</span>
+<span class="n">ORDER</span> <span class="n">BY</span> <span class="n">tag_id</span><span class="p">;</span>
+
+</pre></div>
+</div>
+<div class="sphinx_collapse docutils container">
+<input class="sphinx_collapse__input" id="71f0f723-8daa-49d9-8110-70d26e95cfeb" name="71f0f723-8daa-49d9-8110-70d26e95cfeb" type="checkbox"><label class="sphinx_collapse__label" for="71f0f723-8daa-49d9-8110-70d26e95cfeb"><i class="sphinx_collapse__icon"></i>Query results</label><div class="sphinx_collapse__content docutils container">
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span> <span class="n">tag_id</span> <span class="o">|</span> <span class="n">tag_key</span>  <span class="o">|</span>   <span class="n">tag_value</span>   
+<span class="o">--------+----------+---------------</span>
+    <span class="mi">101</span> <span class="o">|</span> <span class="n">highway</span>  <span class="o">|</span> <span class="n">motorway</span>
+    <span class="mi">102</span> <span class="o">|</span> <span class="n">highway</span>  <span class="o">|</span> <span class="n">motorway_link</span>
+    <span class="mi">104</span> <span class="o">|</span> <span class="n">highway</span>  <span class="o">|</span> <span class="n">trunk</span>
+    <span class="mi">105</span> <span class="o">|</span> <span class="n">highway</span>  <span class="o">|</span> <span class="n">trunk_link</span>
+    <span class="mi">106</span> <span class="o">|</span> <span class="n">highway</span>  <span class="o">|</span> <span class="n">primary</span>
+    <span class="mi">107</span> <span class="o">|</span> <span class="n">highway</span>  <span class="o">|</span> <span class="n">primary_link</span>
+    <span class="mi">108</span> <span class="o">|</span> <span class="n">highway</span>  <span class="o">|</span> <span class="n">secondary</span>
+    <span class="mi">109</span> <span class="o">|</span> <span class="n">highway</span>  <span class="o">|</span> <span class="n">tertiary</span>
+    <span class="mi">110</span> <span class="o">|</span> <span class="n">highway</span>  <span class="o">|</span> <span class="n">residential</span>
+    <span class="mi">112</span> <span class="o">|</span> <span class="n">highway</span>  <span class="o">|</span> <span class="n">service</span>
+    <span class="mi">113</span> <span class="o">|</span> <span class="n">highway</span>  <span class="o">|</span> <span class="n">track</span>
+    <span class="mi">114</span> <span class="o">|</span> <span class="n">highway</span>  <span class="o">|</span> <span class="n">pedestrian</span>
+    <span class="mi">117</span> <span class="o">|</span> <span class="n">highway</span>  <span class="o">|</span> <span class="n">path</span>
+    <span class="mi">118</span> <span class="o">|</span> <span class="n">highway</span>  <span class="o">|</span> <span class="n">cycleway</span>
+    <span class="mi">119</span> <span class="o">|</span> <span class="n">highway</span>  <span class="o">|</span> <span class="n">footway</span>
+    <span class="mi">122</span> <span class="o">|</span> <span class="n">highway</span>  <span class="o">|</span> <span class="n">steps</span>
+    <span class="mi">123</span> <span class="o">|</span> <span class="n">highway</span>  <span class="o">|</span> <span class="n">unclassified</span>
+    <span class="mi">125</span> <span class="o">|</span> <span class="n">highway</span>  <span class="o">|</span> <span class="n">tertiary_link</span>
+    <span class="mi">201</span> <span class="o">|</span> <span class="n">cycleway</span> <span class="o">|</span> <span class="n">lane</span>
+    <span class="mi">202</span> <span class="o">|</span> <span class="n">cycleway</span> <span class="o">|</span> <span class="n">track</span>
+<span class="p">(</span><span class="mi">20</span> <span class="n">rows</span><span class="p">)</span>
+
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="pgr-extractvertices">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink"><span class="section-number">2.3. </span>pgr_extractVertices</a><a class="headerlink" href="#pgr-extractvertices" title="Länk till denna rubrik">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pgr_extractVertices</span></code> extracting the vertex information of the set of edges of
+a graph.</p>
+<p class="rubric">Sammanfattning av signatur</p>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="n">pgr_extractVertices</span><span class="p">(</span><span class="n">Edges</span><span class="w"> </span><span class="k">SQL</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="n">dryrun</span><span class="p">])</span>
+
+<span class="k">RETURNS</span><span class="w"> </span><span class="k">SETOF</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">in_edges</span><span class="p">,</span><span class="w"> </span><span class="n">out_edges</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">geom</span><span class="p">)</span>
+<span class="k">OR</span><span class="w"> </span><span class="n">EMPTY</span><span class="w"> </span><span class="k">SET</span>
+</pre></div>
+</div>
+<p>Description of the function can be found in <a class="reference external" href="https://docs.pgrouting.org/latest/en/pgr_extractVertices.html">pgr_extractVertices</a></p>
+<section id="exercise-1-create-a-vertices-table">
+<h3><a class="toc-backref" href="#id5" role="doc-backlink"><span class="section-number">2.3.1. </span>Övning 1: Skapa en vertices-tabell</a><a class="headerlink" href="#exercise-1-create-a-vertices-table" title="Länk till denna rubrik">¶</a></h3>
+<p class="rubric">Problem</p>
+<p>Skapa en tabell med toppar som motsvarar kanterna i <code class="docutils literal notranslate"><span class="pre">ways</span></code>.</p>
+<p class="rubric">Lösning</p>
+<ul class="simple">
+<li><p>En graf består av en uppsättning hörn och en uppsättning kanter.</p></li>
+<li><p>I detta fall är tabellen <code class="docutils literal notranslate"><span class="pre">ways</span></code> en uppsättning kanter.</p></li>
+<li><p>För att kunna använda alla graffunktioner i pgRouting krävs det att uppsättningen av hörnpunkter är definierad.</p></li>
+<li><p>From the requirements, a fully connected graph is needed, therefore adding a
+<code class="docutils literal notranslate"><span class="pre">component</span></code> column.</p></li>
+</ul>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">in_edges</span><span class="p">,</span><span class="w"> </span><span class="n">out_edges</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="k">NULL</span><span class="p">::</span><span class="nb">BIGINT</span><span class="w"> </span><span class="n">osm_id</span><span class="p">,</span><span class="w"> </span><span class="k">NULL</span><span class="p">::</span><span class="nb">BIGINT</span><span class="w"> </span><span class="n">component</span><span class="p">,</span><span class="w"> </span><span class="n">geom</span>
+<span class="k">INTO</span><span class="w"> </span><span class="n">vertices</span>
+<span class="hll"><span class="k">FROM</span><span class="w"> </span><span class="n">pgr_extractVertices</span><span class="p">(</span><span class="s1">&#39;SELECT id, source, target FROM ways ORDER BY id&#39;</span><span class="p">);</span>
+</span></pre></div>
+</div>
+<div class="sphinx_collapse docutils container">
+<input class="sphinx_collapse__input" id="37f84f11-36b6-48eb-b3fa-fbebe508676b" name="37f84f11-36b6-48eb-b3fa-fbebe508676b" type="checkbox"><label class="sphinx_collapse__label" for="37f84f11-36b6-48eb-b3fa-fbebe508676b"><i class="sphinx_collapse__icon"></i>Number of inserted records</label><div class="sphinx_collapse__content docutils container">
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">SELECT</span> <span class="mi">22889</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Granskning av beskrivningen av vertices-tabellen</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>\<span class="n">dS</span><span class="o">+</span> <span class="n">vertices</span>
+</pre></div>
+</div>
+<div class="sphinx_collapse docutils container">
+<input class="sphinx_collapse__input" id="41d03755-d426-4eb5-b4d7-7daf25c81d58" name="41d03755-d426-4eb5-b4d7-7daf25c81d58" type="checkbox"><label class="sphinx_collapse__label" for="41d03755-d426-4eb5-b4d7-7daf25c81d58"><i class="sphinx_collapse__icon"></i>The table description</label><div class="sphinx_collapse__content docutils container">
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>                                               <span class="n">Table</span> <span class="s2">&quot;public.vertices&quot;</span>
+  <span class="n">Column</span>   <span class="o">|</span>       <span class="n">Type</span>       <span class="o">|</span> <span class="n">Collation</span> <span class="o">|</span> <span class="n">Nullable</span> <span class="o">|</span> <span class="n">Default</span> <span class="o">|</span> <span class="n">Storage</span>  <span class="o">|</span> <span class="n">Compression</span> <span class="o">|</span> <span class="n">Stats</span> <span class="n">target</span> <span class="o">|</span> <span class="n">Description</span> 
+<span class="o">-----------+------------------+-----------+----------+---------+----------+-------------+--------------+-------------</span>
+ <span class="nb">id</span>        <span class="o">|</span> <span class="n">bigint</span>           <span class="o">|</span>           <span class="o">|</span>          <span class="o">|</span>         <span class="o">|</span> <span class="n">plain</span>    <span class="o">|</span>             <span class="o">|</span>              <span class="o">|</span> 
+ <span class="n">in_edges</span>  <span class="o">|</span> <span class="n">bigint</span><span class="p">[]</span>         <span class="o">|</span>           <span class="o">|</span>          <span class="o">|</span>         <span class="o">|</span> <span class="n">extended</span> <span class="o">|</span>             <span class="o">|</span>              <span class="o">|</span> 
+ <span class="n">out_edges</span> <span class="o">|</span> <span class="n">bigint</span><span class="p">[]</span>         <span class="o">|</span>           <span class="o">|</span>          <span class="o">|</span>         <span class="o">|</span> <span class="n">extended</span> <span class="o">|</span>             <span class="o">|</span>              <span class="o">|</span> 
+ <span class="n">x</span>         <span class="o">|</span> <span class="n">double</span> <span class="n">precision</span> <span class="o">|</span>           <span class="o">|</span>          <span class="o">|</span>         <span class="o">|</span> <span class="n">plain</span>    <span class="o">|</span>             <span class="o">|</span>              <span class="o">|</span> 
+ <span class="n">y</span>         <span class="o">|</span> <span class="n">double</span> <span class="n">precision</span> <span class="o">|</span>           <span class="o">|</span>          <span class="o">|</span>         <span class="o">|</span> <span class="n">plain</span>    <span class="o">|</span>             <span class="o">|</span>              <span class="o">|</span> 
+ <span class="n">osm_id</span>    <span class="o">|</span> <span class="n">bigint</span>           <span class="o">|</span>           <span class="o">|</span>          <span class="o">|</span>         <span class="o">|</span> <span class="n">plain</span>    <span class="o">|</span>             <span class="o">|</span>              <span class="o">|</span> 
+ <span class="n">component</span> <span class="o">|</span> <span class="n">bigint</span>           <span class="o">|</span>           <span class="o">|</span>          <span class="o">|</span>         <span class="o">|</span> <span class="n">plain</span>    <span class="o">|</span>             <span class="o">|</span>              <span class="o">|</span> 
+ <span class="n">geom</span>      <span class="o">|</span> <span class="n">geometry</span>         <span class="o">|</span>           <span class="o">|</span>          <span class="o">|</span>         <span class="o">|</span> <span class="n">main</span>     <span class="o">|</span>             <span class="o">|</span>              <span class="o">|</span> 
+<span class="n">Access</span> <span class="n">method</span><span class="p">:</span> <span class="n">heap</span>
+
+</pre></div>
+</div>
+</div>
+</div>
+<p>Inspektera informationen i tabellen vertices</p>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">vertices</span><span class="w"> </span><span class="k">Limit</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+</pre></div>
+</div>
+<div class="sphinx_collapse docutils container">
+<input class="sphinx_collapse__input" id="3a39557c-db22-4fd3-81f1-55cdaa7f8ce7" name="3a39557c-db22-4fd3-81f1-55cdaa7f8ce7" type="checkbox"><label class="sphinx_collapse__label" for="3a39557c-db22-4fd3-81f1-55cdaa7f8ce7"><i class="sphinx_collapse__icon"></i>Query results</label><div class="sphinx_collapse__content docutils container">
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="nb">id</span>   <span class="o">|</span>   <span class="n">in_edges</span>    <span class="o">|</span>   <span class="n">out_edges</span>   <span class="o">|</span> <span class="n">x</span> <span class="o">|</span> <span class="n">y</span> <span class="o">|</span> <span class="n">osm_id</span> <span class="o">|</span> <span class="n">component</span> <span class="o">|</span> <span class="n">geom</span> 
+<span class="o">-------+---------------+---------------+---+---+--------+-----------+------</span>
+  <span class="mi">4617</span> <span class="o">|</span> <span class="p">{</span><span class="mi">6168</span><span class="p">,</span><span class="mi">6169</span><span class="p">}</span>   <span class="o">|</span> <span class="p">{</span><span class="mi">502</span><span class="p">,</span><span class="mi">6920</span><span class="p">}</span>    <span class="o">|</span>   <span class="o">|</span>   <span class="o">|</span>        <span class="o">|</span>           <span class="o">|</span> 
+   <span class="mi">790</span> <span class="o">|</span> <span class="p">{</span><span class="mi">941</span><span class="p">}</span>         <span class="o">|</span> <span class="p">{</span><span class="mi">940</span><span class="p">,</span><span class="mi">19347</span><span class="p">}</span>   <span class="o">|</span>   <span class="o">|</span>   <span class="o">|</span>        <span class="o">|</span>           <span class="o">|</span> 
+  <span class="mi">7190</span> <span class="o">|</span> <span class="p">{</span><span class="mi">9445</span><span class="p">,</span><span class="mi">9446</span><span class="p">}</span>   <span class="o">|</span> <span class="p">{</span><span class="mi">374</span><span class="p">,</span><span class="mi">9442</span><span class="p">}</span>    <span class="o">|</span>   <span class="o">|</span>   <span class="o">|</span>        <span class="o">|</span>           <span class="o">|</span> 
+  <span class="mi">7738</span> <span class="o">|</span> <span class="p">{</span><span class="mi">10121</span><span class="p">,</span><span class="mi">10122</span><span class="p">}</span> <span class="o">|</span> <span class="p">{</span><span class="mi">193</span><span class="p">,</span><span class="mi">10120</span><span class="p">}</span>   <span class="o">|</span>   <span class="o">|</span>   <span class="o">|</span>        <span class="o">|</span>           <span class="o">|</span> 
+  <span class="mi">5642</span> <span class="o">|</span> <span class="p">{</span><span class="mi">7526</span><span class="p">,</span><span class="mi">7527</span><span class="p">}</span>   <span class="o">|</span> <span class="p">{</span><span class="mi">168</span><span class="p">,</span><span class="mi">7529</span><span class="p">}</span>    <span class="o">|</span>   <span class="o">|</span>   <span class="o">|</span>        <span class="o">|</span>           <span class="o">|</span> 
+  <span class="mi">7864</span> <span class="o">|</span> <span class="p">{</span><span class="mi">10275</span><span class="p">,</span><span class="mi">10276</span><span class="p">}</span> <span class="o">|</span> <span class="p">{</span><span class="mi">962</span><span class="p">,</span><span class="mi">6670</span><span class="p">}</span>    <span class="o">|</span>   <span class="o">|</span>   <span class="o">|</span>        <span class="o">|</span>           <span class="o">|</span> 
+  <span class="mi">8230</span> <span class="o">|</span> <span class="p">{</span><span class="mi">10718</span><span class="p">,</span><span class="mi">10719</span><span class="p">}</span> <span class="o">|</span> <span class="p">{</span><span class="mi">763</span><span class="p">,</span><span class="mi">10721</span><span class="p">}</span>   <span class="o">|</span>   <span class="o">|</span>   <span class="o">|</span>        <span class="o">|</span>           <span class="o">|</span> 
+    <span class="mi">51</span> <span class="o">|</span> <span class="p">{</span><span class="mi">51</span><span class="p">,</span><span class="mi">24830</span><span class="p">}</span>    <span class="o">|</span> <span class="p">{</span><span class="mi">558</span><span class="p">,</span><span class="mi">689</span><span class="p">,</span><span class="mi">693</span><span class="p">}</span> <span class="o">|</span>   <span class="o">|</span>   <span class="o">|</span>        <span class="o">|</span>           <span class="o">|</span> 
+ <span class="mi">12099</span> <span class="o">|</span> <span class="p">{</span><span class="mi">15569</span><span class="p">,</span><span class="mi">15570</span><span class="p">}</span> <span class="o">|</span> <span class="p">{</span><span class="mi">342</span><span class="p">,</span><span class="mi">15542</span><span class="p">}</span>   <span class="o">|</span>   <span class="o">|</span>   <span class="o">|</span>        <span class="o">|</span>           <span class="o">|</span> 
+   <span class="mi">839</span> <span class="o">|</span> <span class="p">{</span><span class="mi">1009</span><span class="p">}</span>        <span class="o">|</span> <span class="p">{</span><span class="mi">144</span><span class="p">}</span>         <span class="o">|</span>   <span class="o">|</span>   <span class="o">|</span>        <span class="o">|</span>           <span class="o">|</span> 
+<span class="p">(</span><span class="mi">10</span> <span class="n">rows</span><span class="p">)</span>
+
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-2-fill-up-other-columns-in-the-vertices-table">
+<h3><a class="toc-backref" href="#id6" role="doc-backlink"><span class="section-number">2.3.2. </span>Övning 2: Fyll i andra kolumner i vertikaltabellen</a><a class="headerlink" href="#exercise-2-fill-up-other-columns-in-the-vertices-table" title="Länk till denna rubrik">¶</a></h3>
+<p class="rubric">Problem</p>
+<p>Fyll i geometriinformation i tabellen Vertices.</p>
+<p class="rubric">Lösning</p>
+<p>Räkna antalet rader som måste fyllas på.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">SELECT</span> <span class="n">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="n">FROM</span> <span class="n">vertices</span> <span class="n">WHERE</span> <span class="n">geom</span> <span class="n">IS</span> <span class="n">NULL</span><span class="p">;</span>
+</pre></div>
+</div>
+<div class="sphinx_collapse docutils container">
+<input class="sphinx_collapse__input" id="393fc3ae-8105-4894-8611-4a531a17703a" name="393fc3ae-8105-4894-8611-4a531a17703a" type="checkbox"><label class="sphinx_collapse__label" for="393fc3ae-8105-4894-8611-4a531a17703a"><i class="sphinx_collapse__icon"></i>Number of rows with empty geometry</label><div class="sphinx_collapse__content docutils container">
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span> <span class="n">count</span> 
+<span class="o">-------</span>
+ <span class="mi">22889</span>
+<span class="p">(</span><span class="mi">1</span> <span class="n">row</span><span class="p">)</span>
+
+</pre></div>
+</div>
+</div>
+</div>
+<p class="rubric">Update the <code class="docutils literal notranslate"><span class="pre">geom</span></code> and <code class="docutils literal notranslate"><span class="pre">osm_id</span></code> columns</p>
+<ul class="simple">
+<li><p>The update based on the <code class="docutils literal notranslate"><span class="pre">source</span></code> column from <code class="docutils literal notranslate"><span class="pre">ways</span></code> table and the <code class="docutils literal notranslate"><span class="pre">id</span></code>
+column of the vertices table.</p></li>
+<li><p>To update <code class="docutils literal notranslate"><span class="pre">geom</span></code> column, use the start point of the geometry on the <code class="docutils literal notranslate"><span class="pre">ways</span></code>
+table.</p></li>
+<li><p>Use the <code class="docutils literal notranslate"><span class="pre">source_osm</span></code> value to fill up <code class="docutils literal notranslate"><span class="pre">osm_id</span></code> column.</p></li>
+</ul>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="k">WITH</span>
+<span class="n">get_data</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span>
+<span class="w">  </span><span class="k">SELECT</span><span class="w"> </span><span class="k">source</span><span class="p">,</span><span class="w"> </span><span class="n">source_osm</span><span class="p">,</span><span class="w"> </span><span class="n">ST_startPoint</span><span class="p">(</span><span class="n">geom</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">pt</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ways</span>
+<span class="w">  </span><span class="k">UNION</span><span class="w"> </span><span class="k">ALL</span>
+<span class="w">  </span><span class="k">SELECT</span><span class="w"> </span><span class="n">target</span><span class="p">,</span><span class="w"> </span><span class="n">target_osm</span><span class="p">,</span><span class="w"> </span><span class="n">ST_endPoint</span><span class="p">(</span><span class="n">geom</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ways</span>
+<span class="p">)</span>
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">vertices</span><span class="w"> </span><span class="k">SET</span>
+<span class="p">(</span><span class="n">geom</span><span class="p">,</span><span class="w"> </span><span class="n">osm_id</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">ST_startPoint</span><span class="p">(</span><span class="n">pt</span><span class="p">),</span><span class="w"> </span><span class="n">source_osm</span><span class="p">,</span><span class="w"> </span><span class="n">st_x</span><span class="p">(</span><span class="n">pt</span><span class="p">),</span><span class="w"> </span><span class="n">st_y</span><span class="p">(</span><span class="n">pt</span><span class="p">))</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">get_data</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="k">source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
+</pre></div>
+</div>
+<p class="rubric">Verification</p>
+<div class="sphinx_collapse docutils container">
+<input class="sphinx_collapse__input" id="33ed2de7-a646-4b1b-b963-556e33efc61e" name="33ed2de7-a646-4b1b-b963-556e33efc61e" type="checkbox"><label class="sphinx_collapse__label" for="33ed2de7-a646-4b1b-b963-556e33efc61e"><i class="sphinx_collapse__icon"></i>Number of updated records</label><div class="sphinx_collapse__content docutils container">
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">UPDATE</span> <span class="mi">22889</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="sphinx_collapse docutils container">
+<input class="sphinx_collapse__input" id="23a6a9bb-2ac3-43e4-b2ce-f46466b87a93" name="23a6a9bb-2ac3-43e4-b2ce-f46466b87a93" type="checkbox"><label class="sphinx_collapse__label" for="23a6a9bb-2ac3-43e4-b2ce-f46466b87a93"><i class="sphinx_collapse__icon"></i>Number of rows with empty geometry should be 0</label><div class="sphinx_collapse__content docutils container">
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span> <span class="n">count</span> 
+<span class="o">-------</span>
+     <span class="mi">0</span>
+<span class="p">(</span><span class="mi">1</span> <span class="n">row</span><span class="p">)</span>
+
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-3-use-qgis-to-view-the-work">
+<h3><a class="toc-backref" href="#id7" role="doc-backlink"><span class="section-number">2.3.3. </span>Exercise 3: Use QGIS to view the work</a><a class="headerlink" href="#exercise-3-use-qgis-to-view-the-work" title="Länk till denna rubrik">¶</a></h3>
+<p>QGIS is a powerful tool</p>
+<p>If you are using OSGeoLive, then you can find QGIS here:</p>
+<a class="reference internal image-reference" href="../_images/qgis_menu.png"><img alt="../_images/qgis_menu.png" height="48" src="../_images/qgis_menu.png" width="151" />
+</a>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p>Open it and add the Postgres credentials to access city_routing</p>
+<a class="reference internal image-reference" href="../_images/qgis_credentials.png"><img alt="../_images/qgis_credentials.png" height="133" src="../_images/qgis_credentials.png" width="114" />
+</a>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p>Choose the vertices table and move it to the layers</p>
+<a class="reference internal image-reference" href="../_images/qgis_moveLayer.png"><img alt="../_images/qgis_moveLayer.png" height="80" src="../_images/qgis_moveLayer.png" width="86" />
+</a>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p>You will see on the canvas something similar to:</p>
+<a class="reference internal image-reference" href="../_images/vertices.png"><img alt="../_images/vertices.png" height="223" src="../_images/vertices.png" width="185" />
+</a>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</section>
+</section>
+<section id="pgr-connectedcomponents">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink"><span class="section-number">2.4. </span>pgr_connectedComponents</a><a class="headerlink" href="#pgr-connectedcomponents" title="Länk till denna rubrik">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pgr_connectedComponents</span></code> beräknar de anslutna komponenterna i en odelad graf med hjälp av Depth First Search. En ansluten komponent i en odelad graf är en uppsättning hörn som alla är nåbara från varandra.</p>
+<p class="rubric">Sammanfattning av signatur</p>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="n">pgr_connectedComponents</span><span class="p">(</span><span class="n">edges_sql</span><span class="p">)</span>
+
+<span class="k">RETURNS</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="k">OF</span><span class="w"> </span><span class="p">(</span><span class="n">seq</span><span class="p">,</span><span class="w"> </span><span class="n">component</span><span class="p">,</span><span class="w"> </span><span class="n">node</span><span class="p">)</span>
+<span class="k">OR</span><span class="w"> </span><span class="n">EMPTY</span><span class="w"> </span><span class="k">SET</span>
+</pre></div>
+</div>
+<p>Beskrivning av funktionen finns i <a class="reference external" href="https://docs.pgrouting.org/latest/en/pgr_connectedComponents.html">pgr_connectedComponents</a></p>
+<section id="exercise-4-set-components-on-edges-and-vertices-tables">
+<h3><a class="toc-backref" href="#id9" role="doc-backlink"><span class="section-number">2.4.1. </span>Exercise 4: Set components on edges and vertices tables</a><a class="headerlink" href="#exercise-4-set-components-on-edges-and-vertices-tables" title="Länk till denna rubrik">¶</a></h3>
+<p class="rubric">Problem</p>
+<p>Hämta information om grafens komponenter.</p>
+<p class="rubric">Lösning</p>
+<p>Create additional columns on the edges tables.</p>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">ways</span><span class="w"> </span><span class="k">ADD</span><span class="w"> </span><span class="k">COLUMN</span><span class="w"> </span><span class="n">component</span><span class="w"> </span><span class="nb">BIGINT</span><span class="p">;</span>
+</pre></div>
+</div>
+<div class="sphinx_collapse docutils container">
+<input class="sphinx_collapse__input" id="79afecf6-dfe6-4ac1-8e1a-fddc85846a3d" name="79afecf6-dfe6-4ac1-8e1a-fddc85846a3d" type="checkbox"><label class="sphinx_collapse__label" for="79afecf6-dfe6-4ac1-8e1a-fddc85846a3d"><i class="sphinx_collapse__icon"></i>Command output</label><div class="sphinx_collapse__content docutils container">
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ALTER</span> <span class="n">TABLE</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="rubric">Använd <code class="docutils literal notranslate"><span class="pre">pgr_connectedComponents</span></code> för att fylla i tabellen med hörnpunkter.</p>
+<ul class="simple">
+<li><p>Use the results to store the component numbers on the vertices table.</p></li>
+</ul>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="hll"><span class="k">UPDATE</span><span class="w"> </span><span class="n">vertices</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">component</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">component</span>
+</span><span class="k">FROM</span><span class="w"> </span><span class="p">(</span>
+<span class="w">  </span><span class="k">SELECT</span><span class="w"> </span><span class="n">seq</span><span class="p">,</span><span class="w"> </span><span class="n">component</span><span class="p">,</span><span class="w"> </span><span class="n">node</span>
+<span class="w">  </span><span class="k">FROM</span><span class="w"> </span><span class="n">pgr_connectedComponents</span><span class="p">(</span><span class="s1">&#39;SELECT id, source, target, cost, reverse_cost FROM ways&#39;</span><span class="p">)</span>
+<span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">c</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">v</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">node</span><span class="p">;</span>
+</pre></div>
+</div>
+<div class="sphinx_collapse docutils container">
+<input class="sphinx_collapse__input" id="be794bab-1c57-43ad-85e1-3073872714c6" name="be794bab-1c57-43ad-85e1-3073872714c6" type="checkbox"><label class="sphinx_collapse__label" for="be794bab-1c57-43ad-85e1-3073872714c6"><i class="sphinx_collapse__icon"></i>Number of updated records</label><div class="sphinx_collapse__content docutils container">
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">UPDATE</span> <span class="mi">22889</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="sphinx_collapse docutils container">
+<input class="sphinx_collapse__input" id="a05ef9b9-5156-48bf-b210-682391b3d52d" name="a05ef9b9-5156-48bf-b210-682391b3d52d" type="checkbox"><label class="sphinx_collapse__label" for="a05ef9b9-5156-48bf-b210-682391b3d52d"><i class="sphinx_collapse__icon"></i>Using QGIS to visually see the components</label><div class="sphinx_collapse__content docutils container">
+<a class="reference internal image-reference" href="../_images/vertices_components.png"><img alt="../_images/vertices_components.png" height="182" src="../_images/vertices_components.png" width="257" />
+</a>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Anteckning</p>
+<p>This is not a QGIS workshop, so the details about how to display
+layers are not written in this workshop</p>
+</div>
+<p class="rubric">Update the edges table based on the component number of the vertex</p>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="k">UPDATE</span><span class="w"> </span><span class="n">ways</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">component</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="p">.</span><span class="n">component</span>
+<span class="k">FROM</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">component</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">vertices</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">v</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="k">source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="p">.</span><span class="n">id</span><span class="p">;</span>
+</pre></div>
+</div>
+<div class="sphinx_collapse docutils container">
+<input class="sphinx_collapse__input" id="7b547a76-56a1-47e6-9a5f-701f1e47d226" name="7b547a76-56a1-47e6-9a5f-701f1e47d226" type="checkbox"><label class="sphinx_collapse__label" for="7b547a76-56a1-47e6-9a5f-701f1e47d226"><i class="sphinx_collapse__icon"></i>Number of updated records</label><div class="sphinx_collapse__content docutils container">
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">UPDATE</span> <span class="mi">32163</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="sphinx_collapse docutils container">
+<input class="sphinx_collapse__input" id="170cdf3d-6315-4cf3-9ac6-d068da40f363" name="170cdf3d-6315-4cf3-9ac6-d068da40f363" type="checkbox"><label class="sphinx_collapse__label" for="170cdf3d-6315-4cf3-9ac6-d068da40f363"><i class="sphinx_collapse__icon"></i>Using QGIS to visually see the components</label><div class="sphinx_collapse__content docutils container">
+<a class="reference internal image-reference" href="../_images/ways_components.png"><img alt="../_images/ways_components.png" height="182" src="../_images/ways_components.png" width="257" />
+</a>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</section>
+<section id="exercise-5-inspect-the-components">
+<h3><a class="toc-backref" href="#id10" role="doc-backlink"><span class="section-number">2.4.2. </span>Exercise 5: Inspect the components</a><a class="headerlink" href="#exercise-5-inspect-the-components" title="Länk till denna rubrik">¶</a></h3>
+<p class="rubric">Problem</p>
+<p>Svara på följande frågor:</p>
+<ol class="arabic simple">
+<li><p>Hur många komponenter finns det i vertices-tabellen?</p></li>
+<li><p>Hur många komponenter finns det i kantbordet?</p></li>
+<li><p>Lista de 10 komponenter som har flest kanter.</p></li>
+<li><p>Hämta komponenten med det maximala antalet kanter.</p></li>
+</ol>
+<p class="rubric">Lösning</p>
+<p class="rubric">1. How many components are in the vertices table?</p>
+<p>Räkna de olika komponenterna.</p>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="k">SELECT</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="k">DISTINCT</span><span class="w"> </span><span class="n">component</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">vertices</span><span class="p">;</span>
+</pre></div>
+</div>
+<div class="sphinx_collapse docutils container">
+<input class="sphinx_collapse__input" id="5fba8c85-5b6e-4d3b-9389-9bf20b9aa616" name="5fba8c85-5b6e-4d3b-9389-9bf20b9aa616" type="checkbox"><label class="sphinx_collapse__label" for="5fba8c85-5b6e-4d3b-9389-9bf20b9aa616"><i class="sphinx_collapse__icon"></i>Number of components on vertex table</label><div class="sphinx_collapse__content docutils container">
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span> <span class="n">count</span> 
+<span class="o">-------</span>
+    <span class="mi">51</span>
+<span class="p">(</span><span class="mi">1</span> <span class="n">row</span><span class="p">)</span>
+
+</pre></div>
+</div>
+</div>
+</div>
+<p class="rubric">2. How many components are in the edges table?</p>
+<p>Räkna de olika komponenterna.</p>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="k">SELECT</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="k">DISTINCT</span><span class="w"> </span><span class="n">component</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ways</span><span class="p">;</span>
+</pre></div>
+</div>
+<div class="sphinx_collapse docutils container">
+<input class="sphinx_collapse__input" id="871a85f0-4310-4e27-a38f-25e80d73641d" name="871a85f0-4310-4e27-a38f-25e80d73641d" type="checkbox"><label class="sphinx_collapse__label" for="871a85f0-4310-4e27-a38f-25e80d73641d"><i class="sphinx_collapse__icon"></i>Number of components on edge table</label><div class="sphinx_collapse__content docutils container">
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span> <span class="n">count</span> 
+<span class="o">-------</span>
+    <span class="mi">51</span>
+<span class="p">(</span><span class="mi">1</span> <span class="n">row</span><span class="p">)</span>
+
+</pre></div>
+</div>
+</div>
+</div>
+<p class="rubric">3. List the 10 components with more edges.</p>
+<ul class="simple">
+<li><p>Räkna antal rader grupperade efter komponent. (<strong>rad 1</strong>)</p></li>
+<li><p>Omvänd ordning för att visa topp 10. (<strong>rad 2</strong>)</p></li>
+</ul>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="k">SELECT</span><span class="w"> </span><span class="n">component</span><span class="p">,</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ways</span><span class="w"> </span><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">component</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">count</span><span class="w"> </span><span class="k">DESC</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+</pre></div>
+</div>
+<div class="sphinx_collapse docutils container">
+<input class="sphinx_collapse__input" id="66610e1b-3ac8-4765-9c47-5e0c19936532" name="66610e1b-3ac8-4765-9c47-5e0c19936532" type="checkbox"><label class="sphinx_collapse__label" for="66610e1b-3ac8-4765-9c47-5e0c19936532"><i class="sphinx_collapse__icon"></i>Top 10 components</label><div class="sphinx_collapse__content docutils container">
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span> <span class="n">component</span> <span class="o">|</span> <span class="n">count</span> 
+<span class="o">-----------+-------</span>
+         <span class="mi">1</span> <span class="o">|</span> <span class="mi">32014</span>
+      <span class="mi">1515</span> <span class="o">|</span>    <span class="mi">20</span>
+     <span class="mi">20757</span> <span class="o">|</span>    <span class="mi">18</span>
+     <span class="mi">14412</span> <span class="o">|</span>     <span class="mi">8</span>
+     <span class="mi">12888</span> <span class="o">|</span>     <span class="mi">8</span>
+     <span class="mi">14399</span> <span class="o">|</span>     <span class="mi">8</span>
+     <span class="mi">17828</span> <span class="o">|</span>     <span class="mi">8</span>
+      <span class="mi">4296</span> <span class="o">|</span>     <span class="mi">8</span>
+     <span class="mi">21656</span> <span class="o">|</span>     <span class="mi">7</span>
+      <span class="mi">2917</span> <span class="o">|</span>     <span class="mi">7</span>
+<span class="p">(</span><span class="mi">10</span> <span class="n">rows</span><span class="p">)</span>
+
+</pre></div>
+</div>
+</div>
+</div>
+<p class="rubric">4. Get the component with the maximum number of edges.</p>
+<ul class="simple">
+<li><p>Använd frågan från förra frågan för att få det maximala antalet</p></li>
+<li><p>Hämta den komponent som matchar det högsta värdet.</p></li>
+</ul>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="k">WITH</span>
+<span class="n">all_components</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="n">component</span><span class="p">,</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ways</span><span class="w"> </span><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">component</span><span class="p">),</span>
+<span class="n">max_component</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="k">max</span><span class="p">(</span><span class="k">count</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">all_components</span><span class="p">)</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">component</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">all_components</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="k">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="k">max</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">max_component</span><span class="p">);</span>
+</pre></div>
+</div>
+<div class="sphinx_collapse docutils container">
+<input class="sphinx_collapse__input" id="70c88392-a2de-4631-b533-e2dff05c4d3f" name="70c88392-a2de-4631-b533-e2dff05c4d3f" type="checkbox"><label class="sphinx_collapse__label" for="70c88392-a2de-4631-b533-e2dff05c4d3f"><i class="sphinx_collapse__icon"></i>Component with maximum edge count</label><div class="sphinx_collapse__content docutils container">
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span> <span class="n">component</span> 
+<span class="o">-----------</span>
+         <span class="mi">1</span>
+<span class="p">(</span><span class="mi">1</span> <span class="n">row</span><span class="p">)</span>
+
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="preparing-the-graphs">
+<h2><a class="toc-backref" href="#id11" role="doc-backlink"><span class="section-number">2.5. </span>Förberedelse av graferna</a><a class="headerlink" href="#preparing-the-graphs" title="Länk till denna rubrik">¶</a></h2>
+<section id="exercise-6-creating-a-view-for-routing-vehicles">
+<h3><a class="toc-backref" href="#id12" role="doc-backlink"><span class="section-number">2.5.1. </span>Exercise 6: Creating a view for routing vehicles</a><a class="headerlink" href="#exercise-6-creating-a-view-for-routing-vehicles" title="Länk till denna rubrik">¶</a></h3>
+<a class="reference internal image-reference" href="../_images/vehicle_net.png"><img alt="Utsikt över vägar för fordon" height="182" src="../_images/vehicle_net.png" width="257" />
+</a>
+<p class="rubric">Problem</p>
+<ul class="simple">
+<li><p>Skapa en vy med minimal mängd information för att bearbeta de specifika fordonen.</p></li>
+<li><p>Routing <code class="docutils literal notranslate"><span class="pre">cost</span></code> and <code class="docutils literal notranslate"><span class="pre">reverse_cost</span></code> in terms of seconds for routing calculations.</p></li>
+<li><p>Exclude <code class="docutils literal notranslate"><span class="pre">pedestrian</span></code>, <code class="docutils literal notranslate"><span class="pre">steps</span></code>, <code class="docutils literal notranslate"><span class="pre">footway</span></code>, <code class="docutils literal notranslate"><span class="pre">path</span></code>, <code class="docutils literal notranslate"><span class="pre">cycleway</span></code> segments.</p></li>
+<li><p>Data som behövs i vyn för vidare bearbetning.</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">id</span></code> of the segment.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">source</span></code> and <code class="docutils literal notranslate"><span class="pre">target</span></code> of the segment.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">name</span></code> The name of the segment.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">length</span></code> The length in meters rename from <code class="docutils literal notranslate"><span class="pre">length_m</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">geom</span></code> The geometry.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tag_id</span></code> The kind of road.</p></li>
+</ul>
+</li>
+<li><p>Kontrollera att antalet kanter har minskats.</p></li>
+</ul>
+<p class="rubric">Lösning</p>
+<p>Skapa en vy:</p>
+<ul class="simple">
+<li><p>If you need to reconstruct the view, first drop it using the command on line
+1.</p></li>
+<li><p>Get the component with maximum number of edges.</p></li>
+<li><p>Select the required columns.
+- The <code class="docutils literal notranslate"><span class="pre">cost</span></code> and <code class="docutils literal notranslate"><span class="pre">reverse_cost</span></code> are in terms of seconds.
+- The <code class="docutils literal notranslate"><span class="pre">length_m</span></code> is renamed.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">JOIN</span></code> med <cite>konfigurationen</cite>:</p>
+<ul>
+<li><p>Exclude <code class="docutils literal notranslate"><span class="pre">pedestrian</span></code>, <code class="docutils literal notranslate"><span class="pre">steps</span></code>, <code class="docutils literal notranslate"><span class="pre">footway</span></code>, <code class="docutils literal notranslate"><span class="pre">path</span></code>, <code class="docutils literal notranslate"><span class="pre">cycleway</span></code>.</p></li>
+</ul>
+</li>
+</ul>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1">-- DROP VIEW vehicle_net CASCADE;</span>
+<span class="linenos"> 2</span>
+<span class="linenos"> 3</span><span class="k">CREATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">REPLACE</span><span class="w"> </span><span class="k">VIEW</span><span class="w"> </span><span class="n">vehicle_net</span><span class="w"> </span><span class="k">AS</span>
+<span class="linenos"> 4</span>
+<span class="linenos"> 5</span><span class="k">WITH</span>
+<span class="linenos"> 6</span><span class="n">all_components</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="n">component</span><span class="p">,</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ways</span><span class="w"> </span><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">component</span><span class="p">),</span>
+<span class="linenos"> 7</span><span class="n">max_component</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="k">max</span><span class="p">(</span><span class="k">count</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">all_components</span><span class="p">),</span>
+<span class="linenos"> 8</span><span class="n">the_component</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span>
+<span class="linenos"> 9</span><span class="w">  </span><span class="k">SELECT</span><span class="w"> </span><span class="n">component</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">all_components</span>
+<span class="linenos">10</span><span class="w">  </span><span class="k">WHERE</span><span class="w"> </span><span class="k">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="k">max</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">max_component</span><span class="p">))</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span><span class="k">SELECT</span>
+<span class="linenos">13</span><span class="w">  </span><span class="n">w</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="k">source</span><span class="p">,</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="linenos">14</span><span class="w">  </span><span class="n">cost_s</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">cost</span><span class="p">,</span><span class="w"> </span><span class="n">reverse_cost_s</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">reverse_cost</span><span class="p">,</span>
+<span class="linenos">15</span><span class="w">  </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">length_m</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">length</span><span class="p">,</span><span class="w"> </span><span class="n">tag_id</span><span class="p">,</span><span class="w"> </span><span class="n">geom</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">geom</span>
+<span class="linenos">16</span><span class="k">FROM</span><span class="w"> </span><span class="n">ways</span><span class="w"> </span><span class="n">w</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">the_component</span><span class="w"> </span><span class="k">USING</span><span class="w"> </span><span class="p">(</span><span class="n">component</span><span class="p">)</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">configuration</span><span class="w"> </span><span class="k">USING</span><span class="w"> </span><span class="p">(</span><span class="n">tag_id</span><span class="p">)</span>
+<span class="linenos">17</span><span class="k">WHERE</span><span class="w">  </span><span class="n">tag_value</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">&#39;pedestrian&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;steps&#39;</span><span class="p">,</span><span class="s1">&#39;footway&#39;</span><span class="p">,</span><span class="s1">&#39;path&#39;</span><span class="p">,</span><span class="s1">&#39;cycleway&#39;</span><span class="p">);</span>
+</pre></div>
+</div>
+<div class="sphinx_collapse docutils container">
+<input class="sphinx_collapse__input" id="07e5155a-bc94-48c6-b348-d920c2bfed32" name="07e5155a-bc94-48c6-b348-d920c2bfed32" type="checkbox"><label class="sphinx_collapse__label" for="07e5155a-bc94-48c6-b348-d920c2bfed32"><i class="sphinx_collapse__icon"></i>Command output</label><div class="sphinx_collapse__content docutils container">
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">CREATE</span> <span class="n">VIEW</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="rubric">Verification</p>
+<p>Räkna raderna på de ursprungliga <code class="docutils literal notranslate"><span class="pre">ways</span></code> och på <code class="docutils literal notranslate"><span class="pre">vehicle_net</span></code>.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">SELECT</span> <span class="n">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="n">FROM</span> <span class="n">ways</span><span class="p">;</span>
+<span class="n">SELECT</span> <span class="n">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="n">FROM</span> <span class="n">vehicle_net</span><span class="p">;</span>
+</pre></div>
+</div>
+<div class="sphinx_collapse docutils container">
+<input class="sphinx_collapse__input" id="dd6e4a78-6f19-46fe-a1df-b5e1874eddb1" name="dd6e4a78-6f19-46fe-a1df-b5e1874eddb1" type="checkbox"><label class="sphinx_collapse__label" for="dd6e4a78-6f19-46fe-a1df-b5e1874eddb1"><i class="sphinx_collapse__icon"></i>Row count results</label><div class="sphinx_collapse__content docutils container">
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span> <span class="n">count</span> 
+<span class="o">-------</span>
+ <span class="mi">32163</span>
+<span class="p">(</span><span class="mi">1</span> <span class="n">row</span><span class="p">)</span>
+
+ <span class="n">count</span> 
+<span class="o">-------</span>
+ <span class="mi">13833</span>
+<span class="p">(</span><span class="mi">1</span> <span class="n">row</span><span class="p">)</span>
+
+</pre></div>
+</div>
+</div>
+</div>
+<p>Hämta beskrivningen av vyn</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>\<span class="n">dS</span><span class="o">+</span> <span class="n">vehicle_net</span>
+</pre></div>
+</div>
+<div class="sphinx_collapse docutils container">
+<input class="sphinx_collapse__input" id="44a65431-335f-4b39-906a-271341b783a7" name="44a65431-335f-4b39-906a-271341b783a7" type="checkbox"><label class="sphinx_collapse__label" for="44a65431-335f-4b39-906a-271341b783a7"><i class="sphinx_collapse__icon"></i>The view description</label><div class="sphinx_collapse__content docutils container">
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>                                     <span class="n">View</span> <span class="s2">&quot;public.vehicle_net&quot;</span>
+    <span class="n">Column</span>    <span class="o">|</span>           <span class="n">Type</span>            <span class="o">|</span> <span class="n">Collation</span> <span class="o">|</span> <span class="n">Nullable</span> <span class="o">|</span> <span class="n">Default</span> <span class="o">|</span> <span class="n">Storage</span>  <span class="o">|</span> <span class="n">Description</span> 
+<span class="o">--------------+---------------------------+-----------+----------+---------+----------+-------------</span>
+ <span class="nb">id</span>           <span class="o">|</span> <span class="n">bigint</span>                    <span class="o">|</span>           <span class="o">|</span>          <span class="o">|</span>         <span class="o">|</span> <span class="n">plain</span>    <span class="o">|</span> 
+ <span class="n">source</span>       <span class="o">|</span> <span class="n">bigint</span>                    <span class="o">|</span>           <span class="o">|</span>          <span class="o">|</span>         <span class="o">|</span> <span class="n">plain</span>    <span class="o">|</span> 
+ <span class="n">target</span>       <span class="o">|</span> <span class="n">bigint</span>                    <span class="o">|</span>           <span class="o">|</span>          <span class="o">|</span>         <span class="o">|</span> <span class="n">plain</span>    <span class="o">|</span> 
+ <span class="n">cost</span>         <span class="o">|</span> <span class="n">double</span> <span class="n">precision</span>          <span class="o">|</span>           <span class="o">|</span>          <span class="o">|</span>         <span class="o">|</span> <span class="n">plain</span>    <span class="o">|</span> 
+ <span class="n">reverse_cost</span> <span class="o">|</span> <span class="n">double</span> <span class="n">precision</span>          <span class="o">|</span>           <span class="o">|</span>          <span class="o">|</span>         <span class="o">|</span> <span class="n">plain</span>    <span class="o">|</span> 
+ <span class="n">name</span>         <span class="o">|</span> <span class="n">text</span>                      <span class="o">|</span>           <span class="o">|</span>          <span class="o">|</span>         <span class="o">|</span> <span class="n">extended</span> <span class="o">|</span> 
+ <span class="n">length</span>       <span class="o">|</span> <span class="n">double</span> <span class="n">precision</span>          <span class="o">|</span>           <span class="o">|</span>          <span class="o">|</span>         <span class="o">|</span> <span class="n">plain</span>    <span class="o">|</span> 
+ <span class="n">tag_id</span>       <span class="o">|</span> <span class="n">integer</span>                   <span class="o">|</span>           <span class="o">|</span>          <span class="o">|</span>         <span class="o">|</span> <span class="n">plain</span>    <span class="o">|</span> 
+ <span class="n">geom</span>         <span class="o">|</span> <span class="n">geometry</span><span class="p">(</span><span class="n">LineString</span><span class="p">,</span><span class="mi">4326</span><span class="p">)</span> <span class="o">|</span>           <span class="o">|</span>          <span class="o">|</span>         <span class="o">|</span> <span class="n">main</span>     <span class="o">|</span> 
+<span class="n">View</span> <span class="n">definition</span><span class="p">:</span>
+ <span class="n">WITH</span> <span class="n">all_components</span> <span class="n">AS</span> <span class="p">(</span>
+         <span class="n">SELECT</span> <span class="n">ways</span><span class="o">.</span><span class="n">component</span><span class="p">,</span>
+            <span class="n">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="n">AS</span> <span class="n">count</span>
+           <span class="n">FROM</span> <span class="n">ways</span>
+          <span class="n">GROUP</span> <span class="n">BY</span> <span class="n">ways</span><span class="o">.</span><span class="n">component</span>
+        <span class="p">),</span> <span class="n">max_component</span> <span class="n">AS</span> <span class="p">(</span>
+         <span class="n">SELECT</span> <span class="nb">max</span><span class="p">(</span><span class="n">all_components</span><span class="o">.</span><span class="n">count</span><span class="p">)</span> <span class="n">AS</span> <span class="nb">max</span>
+           <span class="n">FROM</span> <span class="n">all_components</span>
+        <span class="p">),</span> <span class="n">the_component</span> <span class="n">AS</span> <span class="p">(</span>
+         <span class="n">SELECT</span> <span class="n">all_components</span><span class="o">.</span><span class="n">component</span>
+           <span class="n">FROM</span> <span class="n">all_components</span>
+          <span class="n">WHERE</span> <span class="n">all_components</span><span class="o">.</span><span class="n">count</span> <span class="o">=</span> <span class="p">((</span> <span class="n">SELECT</span> <span class="n">max_component</span><span class="o">.</span><span class="n">max</span>
+                   <span class="n">FROM</span> <span class="n">max_component</span><span class="p">))</span>
+        <span class="p">)</span>
+ <span class="n">SELECT</span> <span class="n">w</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+    <span class="n">w</span><span class="o">.</span><span class="n">source</span><span class="p">,</span>
+    <span class="n">w</span><span class="o">.</span><span class="n">target</span><span class="p">,</span>
+    <span class="n">w</span><span class="o">.</span><span class="n">cost_s</span> <span class="n">AS</span> <span class="n">cost</span><span class="p">,</span>
+    <span class="n">w</span><span class="o">.</span><span class="n">reverse_cost_s</span> <span class="n">AS</span> <span class="n">reverse_cost</span><span class="p">,</span>
+    <span class="n">w</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+    <span class="n">w</span><span class="o">.</span><span class="n">length_m</span> <span class="n">AS</span> <span class="n">length</span><span class="p">,</span>
+    <span class="n">w</span><span class="o">.</span><span class="n">tag_id</span><span class="p">,</span>
+    <span class="n">w</span><span class="o">.</span><span class="n">geom</span>
+   <span class="n">FROM</span> <span class="n">ways</span> <span class="n">w</span>
+     <span class="n">JOIN</span> <span class="n">the_component</span> <span class="n">USING</span> <span class="p">(</span><span class="n">component</span><span class="p">)</span>
+     <span class="n">JOIN</span> <span class="n">configuration</span> <span class="n">USING</span> <span class="p">(</span><span class="n">tag_id</span><span class="p">)</span>
+  <span class="n">WHERE</span> <span class="n">configuration</span><span class="o">.</span><span class="n">tag_value</span> <span class="o">&lt;&gt;</span> <span class="n">ALL</span> <span class="p">(</span><span class="n">ARRAY</span><span class="p">[</span><span class="s1">&#39;pedestrian&#39;</span><span class="p">::</span><span class="n">text</span><span class="p">,</span> <span class="s1">&#39;steps&#39;</span><span class="p">::</span><span class="n">text</span><span class="p">,</span> <span class="s1">&#39;footway&#39;</span><span class="p">::</span><span class="n">text</span><span class="p">,</span> <span class="s1">&#39;path&#39;</span><span class="p">::</span><span class="n">text</span><span class="p">,</span> <span class="s1">&#39;cycleway&#39;</span><span class="p">::</span><span class="n">text</span><span class="p">]);</span>
+
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-7-creating-a-materialized-view-for-routing-pedestrians">
+<h3><a class="toc-backref" href="#id13" role="doc-backlink"><span class="section-number">2.5.2. </span>Övning 7: Skapa en materialiserad vy för att dirigera fotgängare</a><a class="headerlink" href="#exercise-7-creating-a-materialized-view-for-routing-pedestrians" title="Länk till denna rubrik">¶</a></h3>
+<a class="reference internal image-reference" href="../_images/walk_net.png"><img alt="Vy över vägar för fotgängare" height="182" src="../_images/walk_net.png" width="257" />
+</a>
+<p class="rubric">Problem</p>
+<ul class="simple">
+<li><p>Create a materialized view with minimal amount of information for processing
+pedestrian routing.</p></li>
+<li><p>Routing <code class="docutils literal notranslate"><span class="pre">cost</span></code> and <code class="docutils literal notranslate"><span class="pre">reverse_cost</span></code> will be in seconds for routing calculations.</p>
+<ul>
+<li><p>The walking speed is <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">mts/sec</span></code>.</p></li>
+</ul>
+</li>
+<li><p>Include the pedestrian roads: <code class="docutils literal notranslate"><span class="pre">pedestrian</span></code>, <code class="docutils literal notranslate"><span class="pre">steps</span></code>, <code class="docutils literal notranslate"><span class="pre">footway</span></code>,
+<code class="docutils literal notranslate"><span class="pre">path</span></code>, <code class="docutils literal notranslate"><span class="pre">cycleway</span></code> and <code class="docutils literal notranslate"><span class="pre">residential</span></code> roads.</p></li>
+<li><p>Data som behövs i vyn för vidare bearbetning.</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">id</span></code> of the segment.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">source</span></code> and <code class="docutils literal notranslate"><span class="pre">target</span></code> of the segment.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">name</span></code> The name of the segment.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">length</span></code> The length in meters rename from <code class="docutils literal notranslate"><span class="pre">length_m</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">geom</span></code> The geometry.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tag_id</span></code> The kind of road.</p></li>
+</ul>
+</li>
+<li><p>Kontrollera att antalet kanter har minskats.</p></li>
+</ul>
+<p class="rubric">Lösning</p>
+<p>Skapa en vy:</p>
+<ul class="simple">
+<li><p>If you need to reconstruct the view, first drop it using the command on line
+1.</p></li>
+<li><p>Get the component with maximum number of edges.</p></li>
+<li><p>Select the required columns.</p>
+<ul>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">cost</span></code> and <code class="docutils literal notranslate"><span class="pre">reverse_cost</span></code> are in terms of seconds with speed of
+<code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">mts/sec</span></code>.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">length_m</span></code> is renamed.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">JOIN</span></code> med <cite>konfigurationen</cite>:</p>
+<ul>
+<li><p>Include <code class="docutils literal notranslate"><span class="pre">residential</span></code>, <code class="docutils literal notranslate"><span class="pre">pedestrian</span></code>, <code class="docutils literal notranslate"><span class="pre">steps</span></code>, <code class="docutils literal notranslate"><span class="pre">footway</span></code>, <code class="docutils literal notranslate"><span class="pre">path</span></code>,
+<code class="docutils literal notranslate"><span class="pre">cycleway</span></code>.</p></li>
+</ul>
+</li>
+</ul>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1">-- DROP MATERIALIZED VIEW walk_net CASCADE;</span>
+<span class="linenos"> 2</span>
+<span class="linenos"> 3</span><span class="k">CREATE</span><span class="w"> </span><span class="n">MATERIALIZED</span><span class="w"> </span><span class="k">VIEW</span><span class="w"> </span><span class="n">walk_net</span><span class="w"> </span><span class="k">AS</span>
+<span class="linenos"> 4</span>
+<span class="linenos"> 5</span><span class="k">WITH</span>
+<span class="linenos"> 6</span><span class="n">all_components</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="n">component</span><span class="p">,</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ways</span><span class="w"> </span><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">component</span><span class="p">),</span>
+<span class="linenos"> 7</span><span class="n">max_component</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="k">max</span><span class="p">(</span><span class="k">count</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">all_components</span><span class="p">),</span>
+<span class="linenos"> 8</span><span class="n">the_component</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span>
+<span class="linenos"> 9</span><span class="w">  </span><span class="k">SELECT</span><span class="w"> </span><span class="n">component</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">all_components</span>
+<span class="linenos">10</span><span class="w">  </span><span class="k">WHERE</span><span class="w"> </span><span class="k">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="k">max</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">max_component</span><span class="p">))</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span><span class="k">SELECT</span>
+<span class="linenos">13</span><span class="w">  </span><span class="n">w</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="k">source</span><span class="p">,</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="hll"><span class="linenos">14</span><span class="w">  </span><span class="n">length_m</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">.</span><span class="mi">0</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">cost</span><span class="p">,</span><span class="w"> </span><span class="n">length_m</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">.</span><span class="mi">0</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">reverse_cost</span><span class="p">,</span>
+</span><span class="linenos">15</span><span class="w">  </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">length_m</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">length</span><span class="p">,</span><span class="w"> </span><span class="n">geom</span>
+<span class="linenos">16</span><span class="k">FROM</span><span class="w"> </span><span class="n">ways</span><span class="w"> </span><span class="n">w</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">the_component</span><span class="w"> </span><span class="k">USING</span><span class="w"> </span><span class="p">(</span><span class="n">component</span><span class="p">)</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">configuration</span><span class="w"> </span><span class="k">USING</span><span class="w"> </span><span class="p">(</span><span class="n">tag_id</span><span class="p">)</span>
+<span class="linenos">17</span><span class="k">WHERE</span><span class="w">  </span><span class="n">tag_value</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">&#39;residential&#39;</span><span class="p">,</span><span class="s1">&#39;pedestrian&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;steps&#39;</span><span class="p">,</span><span class="s1">&#39;footway&#39;</span><span class="p">,</span><span class="s1">&#39;path&#39;</span><span class="p">,</span><span class="s1">&#39;cycleway&#39;</span><span class="p">);</span>
+</pre></div>
+</div>
+<div class="sphinx_collapse docutils container">
+<input class="sphinx_collapse__input" id="af4175b5-155c-4a43-a210-855fdba9de66" name="af4175b5-155c-4a43-a210-855fdba9de66" type="checkbox"><label class="sphinx_collapse__label" for="af4175b5-155c-4a43-a210-855fdba9de66"><i class="sphinx_collapse__icon"></i>Response of command</label><div class="sphinx_collapse__content docutils container">
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">SELECT</span> <span class="mi">24174</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Räkna raderna på vyn <code class="docutils literal notranslate"><span class="pre">walk_net</span></code>.</p>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="k">SELECT</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">walk_net</span><span class="p">;</span>
+</pre></div>
+</div>
+<div class="sphinx_collapse docutils container">
+<input class="sphinx_collapse__input" id="8623d931-33ef-4693-8db7-6db355d58de9" name="8623d931-33ef-4693-8db7-6db355d58de9" type="checkbox"><label class="sphinx_collapse__label" for="8623d931-33ef-4693-8db7-6db355d58de9"><i class="sphinx_collapse__icon"></i>Row count results</label><div class="sphinx_collapse__content docutils container">
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span> <span class="n">count</span> 
+<span class="o">-------</span>
+ <span class="mi">24174</span>
+<span class="p">(</span><span class="mi">1</span> <span class="n">row</span><span class="p">)</span>
+
+</pre></div>
+</div>
+</div>
+</div>
+<p>Hämta beskrivningen.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>\<span class="n">dS</span><span class="o">+</span> <span class="n">walk_net</span>
+</pre></div>
+</div>
+<div class="sphinx_collapse docutils container">
+<input class="sphinx_collapse__input" id="097d0a39-c687-4e17-9f02-c36fec19755a" name="097d0a39-c687-4e17-9f02-c36fec19755a" type="checkbox"><label class="sphinx_collapse__label" for="097d0a39-c687-4e17-9f02-c36fec19755a"><i class="sphinx_collapse__icon"></i>The view description</label><div class="sphinx_collapse__content docutils container">
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>                                               <span class="n">Materialized</span> <span class="n">view</span> <span class="s2">&quot;public.walk_net&quot;</span>
+    <span class="n">Column</span>    <span class="o">|</span>           <span class="n">Type</span>            <span class="o">|</span> <span class="n">Collation</span> <span class="o">|</span> <span class="n">Nullable</span> <span class="o">|</span> <span class="n">Default</span> <span class="o">|</span> <span class="n">Storage</span>  <span class="o">|</span> <span class="n">Compression</span> <span class="o">|</span> <span class="n">Stats</span> <span class="n">target</span> <span class="o">|</span> <span class="n">Description</span> 
+<span class="o">--------------+---------------------------+-----------+----------+---------+----------+-------------+--------------+-------------</span>
+ <span class="nb">id</span>           <span class="o">|</span> <span class="n">bigint</span>                    <span class="o">|</span>           <span class="o">|</span>          <span class="o">|</span>         <span class="o">|</span> <span class="n">plain</span>    <span class="o">|</span>             <span class="o">|</span>              <span class="o">|</span> 
+ <span class="n">source</span>       <span class="o">|</span> <span class="n">bigint</span>                    <span class="o">|</span>           <span class="o">|</span>          <span class="o">|</span>         <span class="o">|</span> <span class="n">plain</span>    <span class="o">|</span>             <span class="o">|</span>              <span class="o">|</span> 
+ <span class="n">target</span>       <span class="o">|</span> <span class="n">bigint</span>                    <span class="o">|</span>           <span class="o">|</span>          <span class="o">|</span>         <span class="o">|</span> <span class="n">plain</span>    <span class="o">|</span>             <span class="o">|</span>              <span class="o">|</span> 
+ <span class="n">cost</span>         <span class="o">|</span> <span class="n">double</span> <span class="n">precision</span>          <span class="o">|</span>           <span class="o">|</span>          <span class="o">|</span>         <span class="o">|</span> <span class="n">plain</span>    <span class="o">|</span>             <span class="o">|</span>              <span class="o">|</span> 
+ <span class="n">reverse_cost</span> <span class="o">|</span> <span class="n">double</span> <span class="n">precision</span>          <span class="o">|</span>           <span class="o">|</span>          <span class="o">|</span>         <span class="o">|</span> <span class="n">plain</span>    <span class="o">|</span>             <span class="o">|</span>              <span class="o">|</span> 
+ <span class="n">name</span>         <span class="o">|</span> <span class="n">text</span>                      <span class="o">|</span>           <span class="o">|</span>          <span class="o">|</span>         <span class="o">|</span> <span class="n">extended</span> <span class="o">|</span>             <span class="o">|</span>              <span class="o">|</span> 
+ <span class="n">length</span>       <span class="o">|</span> <span class="n">double</span> <span class="n">precision</span>          <span class="o">|</span>           <span class="o">|</span>          <span class="o">|</span>         <span class="o">|</span> <span class="n">plain</span>    <span class="o">|</span>             <span class="o">|</span>              <span class="o">|</span> 
+ <span class="n">geom</span>         <span class="o">|</span> <span class="n">geometry</span><span class="p">(</span><span class="n">LineString</span><span class="p">,</span><span class="mi">4326</span><span class="p">)</span> <span class="o">|</span>           <span class="o">|</span>          <span class="o">|</span>         <span class="o">|</span> <span class="n">main</span>     <span class="o">|</span>             <span class="o">|</span>              <span class="o">|</span> 
+<span class="n">View</span> <span class="n">definition</span><span class="p">:</span>
+ <span class="n">WITH</span> <span class="n">all_components</span> <span class="n">AS</span> <span class="p">(</span>
+         <span class="n">SELECT</span> <span class="n">ways</span><span class="o">.</span><span class="n">component</span><span class="p">,</span>
+            <span class="n">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="n">AS</span> <span class="n">count</span>
+           <span class="n">FROM</span> <span class="n">ways</span>
+          <span class="n">GROUP</span> <span class="n">BY</span> <span class="n">ways</span><span class="o">.</span><span class="n">component</span>
+        <span class="p">),</span> <span class="n">max_component</span> <span class="n">AS</span> <span class="p">(</span>
+         <span class="n">SELECT</span> <span class="nb">max</span><span class="p">(</span><span class="n">all_components</span><span class="o">.</span><span class="n">count</span><span class="p">)</span> <span class="n">AS</span> <span class="nb">max</span>
+           <span class="n">FROM</span> <span class="n">all_components</span>
+        <span class="p">),</span> <span class="n">the_component</span> <span class="n">AS</span> <span class="p">(</span>
+         <span class="n">SELECT</span> <span class="n">all_components</span><span class="o">.</span><span class="n">component</span>
+           <span class="n">FROM</span> <span class="n">all_components</span>
+          <span class="n">WHERE</span> <span class="n">all_components</span><span class="o">.</span><span class="n">count</span> <span class="o">=</span> <span class="p">((</span> <span class="n">SELECT</span> <span class="n">max_component</span><span class="o">.</span><span class="n">max</span>
+                   <span class="n">FROM</span> <span class="n">max_component</span><span class="p">))</span>
+        <span class="p">)</span>
+ <span class="n">SELECT</span> <span class="n">w</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+    <span class="n">w</span><span class="o">.</span><span class="n">source</span><span class="p">,</span>
+    <span class="n">w</span><span class="o">.</span><span class="n">target</span><span class="p">,</span>
+    <span class="n">w</span><span class="o">.</span><span class="n">length_m</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">::</span><span class="n">double</span> <span class="n">precision</span> <span class="n">AS</span> <span class="n">cost</span><span class="p">,</span>
+    <span class="n">w</span><span class="o">.</span><span class="n">length_m</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">::</span><span class="n">double</span> <span class="n">precision</span> <span class="n">AS</span> <span class="n">reverse_cost</span><span class="p">,</span>
+    <span class="n">w</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+    <span class="n">w</span><span class="o">.</span><span class="n">length_m</span> <span class="n">AS</span> <span class="n">length</span><span class="p">,</span>
+    <span class="n">w</span><span class="o">.</span><span class="n">geom</span>
+   <span class="n">FROM</span> <span class="n">ways</span> <span class="n">w</span>
+     <span class="n">JOIN</span> <span class="n">the_component</span> <span class="n">USING</span> <span class="p">(</span><span class="n">component</span><span class="p">)</span>
+     <span class="n">JOIN</span> <span class="n">configuration</span> <span class="n">USING</span> <span class="p">(</span><span class="n">tag_id</span><span class="p">)</span>
+  <span class="n">WHERE</span> <span class="n">configuration</span><span class="o">.</span><span class="n">tag_value</span> <span class="o">=</span> <span class="n">ANY</span> <span class="p">(</span><span class="n">ARRAY</span><span class="p">[</span><span class="s1">&#39;residential&#39;</span><span class="p">::</span><span class="n">text</span><span class="p">,</span> <span class="s1">&#39;pedestrian&#39;</span><span class="p">::</span><span class="n">text</span><span class="p">,</span> <span class="s1">&#39;steps&#39;</span><span class="p">::</span><span class="n">text</span><span class="p">,</span> <span class="s1">&#39;footway&#39;</span><span class="p">::</span><span class="n">text</span><span class="p">,</span> <span class="s1">&#39;path&#39;</span><span class="p">::</span><span class="n">text</span><span class="p">,</span> <span class="s1">&#39;cycleway&#39;</span><span class="p">::</span><span class="n">text</span><span class="p">]);</span>
+<span class="n">Access</span> <span class="n">method</span><span class="p">:</span> <span class="n">heap</span>
+
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-8-limiting-the-road-network-within-an-area">
+<h3><a class="toc-backref" href="#id14" role="doc-backlink"><span class="section-number">2.5.3. </span>Exercise 8: Limiting the road network within an area</a><a class="headerlink" href="#exercise-8-limiting-the-road-network-within-an-area" title="Länk till denna rubrik">¶</a></h3>
+<a class="reference internal image-reference" href="../_images/taxi_net.png"><img alt="Vy över mindre uppsättning vägar för fordon" height="220" src="../_images/taxi_net.png" width="158" />
+</a>
+<p class="rubric">Problem</p>
+<ul class="simple">
+<li><p>Skapa en vy <code class="docutils literal notranslate"><span class="pre">taxi_net</span></code> för <cite>taxi</cite>:</p>
+<ul>
+<li><p>The taxi can only circulate inside this Bounding Box: <code class="docutils literal notranslate"><span class="pre">(132.439,34.38,</span> <span class="pre">132.46,34.40)</span></code></p></li>
+<li><p>Taxihastigheten är 10% slägre än för det aktuella fordonet.</p></li>
+<li><p>Base the view on <code class="docutils literal notranslate"><span class="pre">vehicle_net</span></code></p></li>
+</ul>
+</li>
+<li><p>Verifiera det minskade antalet vägsegment.</p></li>
+</ul>
+<p class="rubric">Lösning</p>
+<p>Skapa en vy:</p>
+<ul class="simple">
+<li><p>Adjust the taxi’s <code class="docutils literal notranslate"><span class="pre">cost</span></code> and <code class="docutils literal notranslate"><span class="pre">reverse_cost</span></code> to be 10% slower than of the
+particular vehicle.</p></li>
+<li><p>The graph for the taxi is a subset of the <code class="docutils literal notranslate"><span class="pre">vehicle_net</span></code> graph.</p></li>
+<li><p>Can only circulate inside the bounding box:
+<code class="docutils literal notranslate"><span class="pre">(132.439,34.38,</span> <span class="pre">132.46,34.40)</span></code>.</p></li>
+</ul>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="c1">-- DROP VIEW taxi_net;</span>
+
+<span class="k">CREATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">REPLACE</span><span class="w"> </span><span class="k">VIEW</span><span class="w"> </span><span class="n">taxi_net</span><span class="w"> </span><span class="k">AS</span>
+<span class="w">    </span><span class="k">SELECT</span>
+<span class="w">      </span><span class="n">id</span><span class="p">,</span>
+<span class="w">      </span><span class="k">source</span><span class="p">,</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="hll"><span class="w">      </span><span class="n">cost</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1</span><span class="p">.</span><span class="mi">10</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">cost</span><span class="p">,</span><span class="w"> </span><span class="n">reverse_cost</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1</span><span class="p">.</span><span class="mi">10</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">reverse_cost</span><span class="p">,</span>
+</span><span class="w">      </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="k">length</span><span class="p">,</span><span class="w"> </span><span class="n">tag_id</span><span class="p">,</span><span class="w"> </span><span class="n">geom</span>
+<span class="hll"><span class="w">    </span><span class="k">FROM</span><span class="w"> </span><span class="n">vehicle_net</span>
+</span><span class="hll"><span class="w">    </span><span class="k">WHERE</span><span class="w"> </span><span class="n">vehicle_net</span><span class="p">.</span><span class="n">geom</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">ST_MakeEnvelope</span><span class="p">(</span><span class="mi">132</span><span class="p">.</span><span class="mi">439</span><span class="p">,</span><span class="mi">34</span><span class="p">.</span><span class="mi">38</span><span class="p">,</span><span class="w"> </span><span class="mi">132</span><span class="p">.</span><span class="mi">46</span><span class="p">,</span><span class="mi">34</span><span class="p">.</span><span class="mi">40</span><span class="p">);</span>
+</span></pre></div>
+</div>
+<div class="sphinx_collapse docutils container">
+<input class="sphinx_collapse__input" id="98b9957a-53c4-4f28-8e1b-ffc3724e6dc3" name="98b9957a-53c4-4f28-8e1b-ffc3724e6dc3" type="checkbox"><label class="sphinx_collapse__label" for="98b9957a-53c4-4f28-8e1b-ffc3724e6dc3"><i class="sphinx_collapse__icon"></i>Response of command</label><div class="sphinx_collapse__content docutils container">
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">CREATE</span> <span class="n">VIEW</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Räkna raderna på <code class="docutils literal notranslate"><span class="pre">taxi_net</span></code>.</p>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="k">SELECT</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">taxi_net</span><span class="p">;</span>
+</pre></div>
+</div>
+<div class="sphinx_collapse docutils container">
+<input class="sphinx_collapse__input" id="db926cd6-1849-4b61-af17-108e02590def" name="db926cd6-1849-4b61-af17-108e02590def" type="checkbox"><label class="sphinx_collapse__label" for="db926cd6-1849-4b61-af17-108e02590def"><i class="sphinx_collapse__icon"></i>Row count results</label><div class="sphinx_collapse__content docutils container">
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span> <span class="n">count</span> 
+<span class="o">-------</span>
+  <span class="mi">2887</span>
+<span class="p">(</span><span class="mi">1</span> <span class="n">row</span><span class="p">)</span>
+
+</pre></div>
+</div>
+</div>
+</div>
+<p>Hämta beskrivningen.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>\<span class="n">dS</span><span class="o">+</span> <span class="n">taxi_net</span>
+</pre></div>
+</div>
+<div class="sphinx_collapse docutils container">
+<input class="sphinx_collapse__input" id="20e153b1-222c-4da6-a346-65e9f3466bbb" name="20e153b1-222c-4da6-a346-65e9f3466bbb" type="checkbox"><label class="sphinx_collapse__label" for="20e153b1-222c-4da6-a346-65e9f3466bbb"><i class="sphinx_collapse__icon"></i>The view description</label><div class="sphinx_collapse__content docutils container">
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>                                       <span class="n">View</span> <span class="s2">&quot;public.taxi_net&quot;</span>
+    <span class="n">Column</span>    <span class="o">|</span>           <span class="n">Type</span>            <span class="o">|</span> <span class="n">Collation</span> <span class="o">|</span> <span class="n">Nullable</span> <span class="o">|</span> <span class="n">Default</span> <span class="o">|</span> <span class="n">Storage</span>  <span class="o">|</span> <span class="n">Description</span> 
+<span class="o">--------------+---------------------------+-----------+----------+---------+----------+-------------</span>
+ <span class="nb">id</span>           <span class="o">|</span> <span class="n">bigint</span>                    <span class="o">|</span>           <span class="o">|</span>          <span class="o">|</span>         <span class="o">|</span> <span class="n">plain</span>    <span class="o">|</span> 
+ <span class="n">source</span>       <span class="o">|</span> <span class="n">bigint</span>                    <span class="o">|</span>           <span class="o">|</span>          <span class="o">|</span>         <span class="o">|</span> <span class="n">plain</span>    <span class="o">|</span> 
+ <span class="n">target</span>       <span class="o">|</span> <span class="n">bigint</span>                    <span class="o">|</span>           <span class="o">|</span>          <span class="o">|</span>         <span class="o">|</span> <span class="n">plain</span>    <span class="o">|</span> 
+ <span class="n">cost</span>         <span class="o">|</span> <span class="n">double</span> <span class="n">precision</span>          <span class="o">|</span>           <span class="o">|</span>          <span class="o">|</span>         <span class="o">|</span> <span class="n">plain</span>    <span class="o">|</span> 
+ <span class="n">reverse_cost</span> <span class="o">|</span> <span class="n">double</span> <span class="n">precision</span>          <span class="o">|</span>           <span class="o">|</span>          <span class="o">|</span>         <span class="o">|</span> <span class="n">plain</span>    <span class="o">|</span> 
+ <span class="n">name</span>         <span class="o">|</span> <span class="n">text</span>                      <span class="o">|</span>           <span class="o">|</span>          <span class="o">|</span>         <span class="o">|</span> <span class="n">extended</span> <span class="o">|</span> 
+ <span class="n">length</span>       <span class="o">|</span> <span class="n">double</span> <span class="n">precision</span>          <span class="o">|</span>           <span class="o">|</span>          <span class="o">|</span>         <span class="o">|</span> <span class="n">plain</span>    <span class="o">|</span> 
+ <span class="n">tag_id</span>       <span class="o">|</span> <span class="n">integer</span>                   <span class="o">|</span>           <span class="o">|</span>          <span class="o">|</span>         <span class="o">|</span> <span class="n">plain</span>    <span class="o">|</span> 
+ <span class="n">geom</span>         <span class="o">|</span> <span class="n">geometry</span><span class="p">(</span><span class="n">LineString</span><span class="p">,</span><span class="mi">4326</span><span class="p">)</span> <span class="o">|</span>           <span class="o">|</span>          <span class="o">|</span>         <span class="o">|</span> <span class="n">main</span>     <span class="o">|</span> 
+<span class="n">View</span> <span class="n">definition</span><span class="p">:</span>
+ <span class="n">SELECT</span> <span class="nb">id</span><span class="p">,</span>
+    <span class="n">source</span><span class="p">,</span>
+    <span class="n">target</span><span class="p">,</span>
+    <span class="n">cost</span> <span class="o">*</span> <span class="mf">1.10</span><span class="p">::</span><span class="n">double</span> <span class="n">precision</span> <span class="n">AS</span> <span class="n">cost</span><span class="p">,</span>
+    <span class="n">reverse_cost</span> <span class="o">*</span> <span class="mf">1.10</span><span class="p">::</span><span class="n">double</span> <span class="n">precision</span> <span class="n">AS</span> <span class="n">reverse_cost</span><span class="p">,</span>
+    <span class="n">name</span><span class="p">,</span>
+    <span class="n">length</span><span class="p">,</span>
+    <span class="n">tag_id</span><span class="p">,</span>
+    <span class="n">geom</span>
+   <span class="n">FROM</span> <span class="n">vehicle_net</span>
+  <span class="n">WHERE</span> <span class="n">geom</span> <span class="o">&amp;&amp;</span> <span class="n">st_makeenvelope</span><span class="p">(</span><span class="mf">132.439</span><span class="p">::</span><span class="n">double</span> <span class="n">precision</span><span class="p">,</span> <span class="mf">34.38</span><span class="p">::</span><span class="n">double</span> <span class="n">precision</span><span class="p">,</span> <span class="mf">132.46</span><span class="p">::</span><span class="n">double</span> <span class="n">precision</span><span class="p">,</span> <span class="mf">34.40</span><span class="p">::</span><span class="n">double</span> <span class="n">precision</span><span class="p">);</span>
+
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="pgr-dijkstracostmatrix">
+<h2><a class="toc-backref" href="#id15" role="doc-backlink"><span class="section-number">2.6. </span>pgr_dijkstraCostMatrix</a><a class="headerlink" href="#pgr-dijkstracostmatrix" title="Länk till denna rubrik">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pgr_dijkstraCostMatrix</span></code> Calculates a cost matrix using Dijkstra algorithm.</p>
+<p class="rubric">Sammanfattning av signatur</p>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="n">pgr_dijkstraCostMatrix</span><span class="p">(</span><span class="n">Edges</span><span class="w"> </span><span class="k">SQL</span><span class="p">,</span><span class="w"> </span><span class="k">start</span><span class="w"> </span><span class="n">vids</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="n">directed</span><span class="p">])</span>
+
+<span class="k">RETURNS</span><span class="w"> </span><span class="k">SETOF</span><span class="w"> </span><span class="p">(</span><span class="n">start_vid</span><span class="p">,</span><span class="w"> </span><span class="n">end_vid</span><span class="p">,</span><span class="w"> </span><span class="n">agg_cost</span><span class="p">)</span>
+<span class="k">OR</span><span class="w"> </span><span class="n">EMPTY</span><span class="w"> </span><span class="k">SET</span>
+</pre></div>
+</div>
+<p>Description of the function can be found in <a class="reference external" href="https://docs.pgrouting.org/latest/en/pgr_dijkstraCostMatrix.html">pgr_dijkstraCostMatrix</a></p>
+<section id="exercise-9-testing-the-views">
+<h3><a class="toc-backref" href="#id16" role="doc-backlink"><span class="section-number">2.6.1. </span>Exercise 9: Testing the views</a><a class="headerlink" href="#exercise-9-testing-the-views" title="Länk till denna rubrik">¶</a></h3>
+<a class="reference internal image-reference" href="../_images/vehicle_costmatrix.png"><img alt="../_images/vehicle_costmatrix.png" height="222" src="../_images/vehicle_costmatrix.png" width="159" />
+</a>
+<p class="rubric">Problem</p>
+<ul class="simple">
+<li><p>Testa de skapade vyerna</p></li>
+</ul>
+<p>I synnerhet:</p>
+<ul class="simple">
+<li><p>Get a traveling cost matrix in seconds from each of the following <code class="docutils literal notranslate"><span class="pre">id</span></code>
+values to all of the other <code class="docutils literal notranslate"><span class="pre">id</span></code> values</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">7508</span></code>, <code class="docutils literal notranslate"><span class="pre">4128</span></code>, <code class="docutils literal notranslate"><span class="pre">4632</span></code>, <code class="docutils literal notranslate"><span class="pre">2110</span></code> and <code class="docutils literal notranslate"><span class="pre">1688</span></code>.</p></li>
+<li><p>de åsikter som ska testas är:</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">vehicle_net</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">taxi_net</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">walk_net</span></code></p></li>
+</ul>
+</li>
+</ul>
+<p class="rubric">Lösning</p>
+<ul class="simple">
+<li><p>The locations are:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">7508</span></code>, <code class="docutils literal notranslate"><span class="pre">4128</span></code>, <code class="docutils literal notranslate"><span class="pre">4632</span></code>, <code class="docutils literal notranslate"><span class="pre">2110</span></code> and <code class="docutils literal notranslate"><span class="pre">1688</span></code>.</p></li>
+<li><p>Passed as an array to the function.</p></li>
+</ul>
+</li>
+</ul>
+<p>För <code class="docutils literal notranslate"><span class="pre">vehicle_net</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">vehicle_net</span></code> används.</p></li>
+<li><p>Selection of the columns with the corresponding names.</p></li>
+<li><p>Vyn är förberedd med de kolumnnamn som pgRouting använder.</p>
+<ul>
+<li><p>There is no need to rename columns.</p></li>
+</ul>
+</li>
+</ul>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">SELECT</span><span class="w"> </span><span class="n">start_vid</span><span class="p">,</span><span class="w"> </span><span class="n">end_vid</span><span class="p">,</span><span class="w"> </span><span class="n">agg_cost</span>
+<span class="linenos">2</span><span class="k">FROM</span><span class="w"> </span><span class="n">pgr_dijkstraCostMatrix</span><span class="p">(</span>
+<span class="hll"><span class="linenos">3</span><span class="w">  </span><span class="s1">&#39;SELECT * FROM vehicle_net&#39;</span><span class="p">,</span>
+</span><span class="linenos">4</span><span class="w">  </span><span class="nb">ARRAY</span><span class="p">[</span><span class="mi">7508</span><span class="p">,</span><span class="w"> </span><span class="mi">4128</span><span class="p">,</span><span class="w"> </span><span class="mi">4632</span><span class="p">,</span><span class="w"> </span><span class="mi">2110</span><span class="p">,</span><span class="w"> </span><span class="mi">1688</span><span class="p">]);</span>
+</pre></div>
+</div>
+<div class="sphinx_collapse docutils container">
+<input class="sphinx_collapse__input" id="da6b6199-7809-4881-a071-0aa35367b3f8" name="da6b6199-7809-4881-a071-0aa35367b3f8" type="checkbox"><label class="sphinx_collapse__label" for="da6b6199-7809-4881-a071-0aa35367b3f8"><i class="sphinx_collapse__icon"></i>Query results</label><div class="sphinx_collapse__content docutils container">
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span> <span class="n">start_vid</span> <span class="o">|</span> <span class="n">end_vid</span> <span class="o">|</span>      <span class="n">agg_cost</span>      
+<span class="o">-----------+---------+--------------------</span>
+      <span class="mi">1688</span> <span class="o">|</span>    <span class="mi">2110</span> <span class="o">|</span> <span class="mf">471.58941058573396</span>
+      <span class="mi">1688</span> <span class="o">|</span>    <span class="mi">4128</span> <span class="o">|</span> <span class="mf">145.32105446646588</span>
+      <span class="mi">1688</span> <span class="o">|</span>    <span class="mi">4632</span> <span class="o">|</span> <span class="mf">194.29049827463504</span>
+      <span class="mi">1688</span> <span class="o">|</span>    <span class="mi">7508</span> <span class="o">|</span>   <span class="mf">174.397569126339</span>
+      <span class="mi">2110</span> <span class="o">|</span>    <span class="mi">1688</span> <span class="o">|</span>  <span class="mf">472.9355119940073</span>
+      <span class="mi">2110</span> <span class="o">|</span>    <span class="mi">4128</span> <span class="o">|</span>  <span class="mf">523.5622332310817</span>
+      <span class="mi">2110</span> <span class="o">|</span>    <span class="mi">4632</span> <span class="o">|</span>  <span class="mf">418.1289839373456</span>
+      <span class="mi">2110</span> <span class="o">|</span>    <span class="mi">7508</span> <span class="o">|</span>  <span class="mf">452.0690222915526</span>
+      <span class="mi">4128</span> <span class="o">|</span>    <span class="mi">1688</span> <span class="o">|</span> <span class="mf">131.35809090927174</span>
+      <span class="mi">4128</span> <span class="o">|</span>    <span class="mi">2110</span> <span class="o">|</span> <span class="mf">501.87037392493926</span>
+      <span class="mi">4128</span> <span class="o">|</span>    <span class="mi">4632</span> <span class="o">|</span> <span class="mf">129.51701556306938</span>
+      <span class="mi">4128</span> <span class="o">|</span>    <span class="mi">7508</span> <span class="o">|</span>  <span class="mf">93.94070340081566</span>
+      <span class="mi">4632</span> <span class="o">|</span>    <span class="mi">1688</span> <span class="o">|</span> <span class="mf">192.90755480461337</span>
+      <span class="mi">4632</span> <span class="o">|</span>    <span class="mi">2110</span> <span class="o">|</span> <span class="mf">420.68952429976497</span>
+      <span class="mi">4632</span> <span class="o">|</span>    <span class="mi">4128</span> <span class="o">|</span>  <span class="mf">124.5983137364605</span>
+      <span class="mi">4632</span> <span class="o">|</span>    <span class="mi">7508</span> <span class="o">|</span>  <span class="mf">33.94003835420694</span>
+      <span class="mi">7508</span> <span class="o">|</span>    <span class="mi">1688</span> <span class="o">|</span> <span class="mf">173.01462565631726</span>
+      <span class="mi">7508</span> <span class="o">|</span>    <span class="mi">2110</span> <span class="o">|</span>   <span class="mf">453.985930672805</span>
+      <span class="mi">7508</span> <span class="o">|</span>    <span class="mi">4128</span> <span class="o">|</span>  <span class="mf">90.65827538225359</span>
+      <span class="mi">7508</span> <span class="o">|</span>    <span class="mi">4632</span> <span class="o">|</span>  <span class="mf">36.48159915882339</span>
+<span class="p">(</span><span class="mi">20</span> <span class="n">rows</span><span class="p">)</span>
+
+</pre></div>
+</div>
+</div>
+</div>
+<p>För <code class="docutils literal notranslate"><span class="pre">taxi_net</span></code>:</p>
+<ul class="simple">
+<li><p>Similar as the previous one but with <code class="docutils literal notranslate"><span class="pre">taxi_net</span></code>.</p></li>
+<li><p>Resultatet ger samma rutt som med <code class="docutils literal notranslate"><span class="pre">vehicle_net</span></code> men <code class="docutils literal notranslate"><span class="pre">cost</span></code> är högre.</p></li>
+<li><p>Not all the locations are in the area, so not all are calculated.</p></li>
+</ul>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">SELECT</span><span class="w"> </span><span class="n">start_vid</span><span class="p">,</span><span class="w"> </span><span class="n">end_vid</span><span class="p">,</span><span class="w"> </span><span class="n">agg_cost</span>
+<span class="linenos">2</span><span class="k">FROM</span><span class="w"> </span><span class="n">pgr_dijkstraCostMatrix</span><span class="p">(</span>
+<span class="hll"><span class="linenos">3</span><span class="w">  </span><span class="s1">&#39;SELECT * FROM taxi_net&#39;</span><span class="p">,</span>
+</span><span class="linenos">4</span><span class="w">  </span><span class="nb">ARRAY</span><span class="p">[</span><span class="mi">7508</span><span class="p">,</span><span class="w"> </span><span class="mi">4128</span><span class="p">,</span><span class="w"> </span><span class="mi">4632</span><span class="p">,</span><span class="w"> </span><span class="mi">2110</span><span class="p">,</span><span class="w"> </span><span class="mi">1688</span><span class="p">]);</span>
+</pre></div>
+</div>
+<div class="sphinx_collapse docutils container">
+<input class="sphinx_collapse__input" id="2dc8cb68-5cd3-4879-b8df-bc1ea5d88025" name="2dc8cb68-5cd3-4879-b8df-bc1ea5d88025" type="checkbox"><label class="sphinx_collapse__label" for="2dc8cb68-5cd3-4879-b8df-bc1ea5d88025"><i class="sphinx_collapse__icon"></i>Query results</label><div class="sphinx_collapse__content docutils container">
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span> <span class="n">start_vid</span> <span class="o">|</span> <span class="n">end_vid</span> <span class="o">|</span>      <span class="n">agg_cost</span>      
+<span class="o">-----------+---------+--------------------</span>
+      <span class="mi">4128</span> <span class="o">|</span>    <span class="mi">4632</span> <span class="o">|</span> <span class="mf">142.46871711937632</span>
+      <span class="mi">4128</span> <span class="o">|</span>    <span class="mi">7508</span> <span class="o">|</span> <span class="mf">103.33477374089722</span>
+      <span class="mi">4632</span> <span class="o">|</span>    <span class="mi">4128</span> <span class="o">|</span> <span class="mf">137.05814511010655</span>
+      <span class="mi">4632</span> <span class="o">|</span>    <span class="mi">7508</span> <span class="o">|</span>  <span class="mf">37.33404218962764</span>
+      <span class="mi">7508</span> <span class="o">|</span>    <span class="mi">4128</span> <span class="o">|</span>  <span class="mf">99.72410292047894</span>
+      <span class="mi">7508</span> <span class="o">|</span>    <span class="mi">4632</span> <span class="o">|</span> <span class="mf">40.129759074705746</span>
+<span class="p">(</span><span class="mi">6</span> <span class="n">rows</span><span class="p">)</span>
+
+</pre></div>
+</div>
+</div>
+</div>
+<p>För <code class="docutils literal notranslate"><span class="pre">walk_net</span></code>:</p>
+<ul class="simple">
+<li><p>Similar as the previous ones but with <code class="docutils literal notranslate"><span class="pre">walk_net</span></code>.</p></li>
+</ul>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">SELECT</span><span class="w"> </span><span class="n">start_vid</span><span class="p">,</span><span class="w"> </span><span class="n">end_vid</span><span class="p">,</span><span class="w"> </span><span class="n">agg_cost</span>
+<span class="linenos">2</span><span class="k">FROM</span><span class="w"> </span><span class="n">pgr_dijkstraCostMatrix</span><span class="p">(</span>
+<span class="hll"><span class="linenos">3</span><span class="w">  </span><span class="s1">&#39;SELECT * FROM walk_net&#39;</span><span class="p">,</span>
+</span><span class="linenos">4</span><span class="w">  </span><span class="nb">ARRAY</span><span class="p">[</span><span class="mi">7508</span><span class="p">,</span><span class="w"> </span><span class="mi">4128</span><span class="p">,</span><span class="w"> </span><span class="mi">4632</span><span class="p">,</span><span class="w"> </span><span class="mi">2110</span><span class="p">,</span><span class="w"> </span><span class="mi">1688</span><span class="p">]);</span>
+</pre></div>
+</div>
+<div class="sphinx_collapse docutils container">
+<input class="sphinx_collapse__input" id="77191a18-3615-4628-8e06-2bb44110f2d6" name="77191a18-3615-4628-8e06-2bb44110f2d6" type="checkbox"><label class="sphinx_collapse__label" for="77191a18-3615-4628-8e06-2bb44110f2d6"><i class="sphinx_collapse__icon"></i>Query results</label><div class="sphinx_collapse__content docutils container">
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span> <span class="n">start_vid</span> <span class="o">|</span> <span class="n">end_vid</span> <span class="o">|</span>      <span class="n">agg_cost</span>      
+<span class="o">-----------+---------+--------------------</span>
+      <span class="mi">1688</span> <span class="o">|</span>    <span class="mi">4128</span> <span class="o">|</span>  <span class="mf">974.1134663922404</span>
+      <span class="mi">1688</span> <span class="o">|</span>    <span class="mi">4632</span> <span class="o">|</span>  <span class="mf">1513.416531919412</span>
+      <span class="mi">1688</span> <span class="o">|</span>    <span class="mi">7508</span> <span class="o">|</span>  <span class="mf">1349.901812330015</span>
+      <span class="mi">4128</span> <span class="o">|</span>    <span class="mi">1688</span> <span class="o">|</span>  <span class="mf">974.1134663922404</span>
+      <span class="mi">4128</span> <span class="o">|</span>    <span class="mi">4632</span> <span class="o">|</span>  <span class="mf">750.3093736062607</span>
+      <span class="mi">4128</span> <span class="o">|</span>    <span class="mi">7508</span> <span class="o">|</span>  <span class="mf">508.0350537526043</span>
+      <span class="mi">4632</span> <span class="o">|</span>    <span class="mi">1688</span> <span class="o">|</span> <span class="mf">1513.4165319194121</span>
+      <span class="mi">4632</span> <span class="o">|</span>    <span class="mi">4128</span> <span class="o">|</span>   <span class="mf">750.309373606261</span>
+      <span class="mi">4632</span> <span class="o">|</span>    <span class="mi">7508</span> <span class="o">|</span> <span class="mf">242.27431985365666</span>
+      <span class="mi">7508</span> <span class="o">|</span>    <span class="mi">1688</span> <span class="o">|</span>  <span class="mf">1349.901812330015</span>
+      <span class="mi">7508</span> <span class="o">|</span>    <span class="mi">4128</span> <span class="o">|</span> <span class="mf">508.03505375260454</span>
+      <span class="mi">7508</span> <span class="o">|</span>    <span class="mi">4632</span> <span class="o">|</span> <span class="mf">242.27431985365664</span>
+<span class="p">(</span><span class="mi">12</span> <span class="n">rows</span><span class="p">)</span>
+
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-10-visualize-on-qgis-the-pgr-costmatrix-result">
+<h3><a class="toc-backref" href="#id17" role="doc-backlink"><span class="section-number">2.6.2. </span>Exercise 10: Visualize on QGIS the <code class="docutils literal notranslate"><span class="pre">pgr_costMatrix</span></code> result</a><a class="headerlink" href="#exercise-10-visualize-on-qgis-the-pgr-costmatrix-result" title="Länk till denna rubrik">¶</a></h3>
+<a class="reference internal image-reference" href="../_images/vehicle_costmatrix.png"><img alt="../_images/vehicle_costmatrix.png" height="222" src="../_images/vehicle_costmatrix.png" width="159" />
+</a>
+<p class="rubric">Problem</p>
+<p>Based on the query from <a class="reference internal" href="#exercise-9-testing-the-views">Exercise 9: Testing the views</a>, create a view to be
+able to use on QGIS. (like the one above)</p>
+<ul class="simple">
+<li><p>The results when using <code class="docutils literal notranslate"><span class="pre">vehicle_net</span></code> are the example.</p></li>
+<li><p>The other results are left to the reader.</p></li>
+</ul>
+<p class="rubric">Lösning</p>
+<ul class="simple">
+<li><p>QGIS needs a unique identifier, the identifier will be the row number.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">JOIN</span></code> with <code class="docutils literal notranslate"><span class="pre">vertices</span></code> table to get the geometry of the points.</p></li>
+<li><p>Build a <code class="docutils literal notranslate"><span class="pre">LINESTRING</span></code> joining the 2 points.</p></li>
+<li><p>The name of the line consists of the values of the result of the function.</p></li>
+</ul>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">CREATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">REPLACE</span><span class="w"> </span><span class="k">VIEW</span><span class="w"> </span><span class="n">vehicle_costmatrix</span><span class="w"> </span><span class="k">AS</span>
+<span class="linenos"> 2</span><span class="k">SELECT</span>
+<span class="hll"><span class="linenos"> 3</span><span class="n">row_number</span><span class="p">()</span><span class="w"> </span><span class="n">over</span><span class="p">()</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">id</span><span class="p">,</span>
+</span><span class="hll"><span class="linenos"> 4</span><span class="n">ST_makeline</span><span class="p">(</span><span class="n">v1</span><span class="p">.</span><span class="n">geom</span><span class="p">,</span><span class="w"> </span><span class="n">v2</span><span class="p">.</span><span class="n">geom</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">geom</span><span class="p">,</span>
+</span><span class="hll"><span class="linenos"> 5</span><span class="s1">&#39;(&#39;</span><span class="o">||</span><span class="n">start_vid</span><span class="o">||</span><span class="s1">&#39;, &#39;</span><span class="o">||</span><span class="n">end_vid</span><span class="o">||</span><span class="s1">&#39;) t= &#39;</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">round</span><span class="p">(</span><span class="n">agg_cost</span><span class="p">::</span><span class="nb">NUMERIC</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">name</span>
+</span><span class="linenos"> 6</span><span class="k">FROM</span><span class="w"> </span><span class="n">pgr_dijkstraCostMatrix</span><span class="p">(</span>
+<span class="linenos"> 7</span><span class="w">  </span><span class="s1">&#39;SELECT * FROM vehicle_net&#39;</span><span class="p">,</span>
+<span class="linenos"> 8</span><span class="w">  </span><span class="nb">ARRAY</span><span class="p">[</span><span class="mi">7508</span><span class="p">,</span><span class="w"> </span><span class="mi">4128</span><span class="p">,</span><span class="w"> </span><span class="mi">4632</span><span class="p">,</span><span class="w"> </span><span class="mi">2110</span><span class="p">,</span><span class="w"> </span><span class="mi">1688</span><span class="p">])</span>
+<span class="linenos"> 9</span><span class="k">JOIN</span><span class="w"> </span><span class="n">vertices</span><span class="w"> </span><span class="n">v1</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="p">(</span><span class="n">start_vid</span><span class="o">=</span><span class="n">v1</span><span class="p">.</span><span class="n">id</span><span class="p">)</span>
+<span class="linenos">10</span><span class="k">JOIN</span><span class="w"> </span><span class="n">vertices</span><span class="w"> </span><span class="n">v2</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="p">(</span><span class="n">end_vid</span><span class="o">=</span><span class="n">v2</span><span class="p">.</span><span class="n">id</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Enter QGIS, refresh the database and move the view to the layers.
+Format adding the name to the lines.</p>
+</section>
+</section>
+</section>
+
+
+    </div>
+      
+  </div>
+</div>
+<footer class="footer">
+  <div class="container">
+    <p class="pull-right">
+      <a href="#">Back to top</a>
+      
+    </p>
+    <p>
+        &copy; Copyright 2010-2025 pgRouting Developers.<br/>
+      Senast uppdaterad den dec. 22, 2026.<br/>
+    </p>
+  </div>
+</footer>
+  </body>
+</html>
